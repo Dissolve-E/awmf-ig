@@ -1,18 +1,27 @@
 #!/usr/bin/env bash
-# Install SUSHI 3.21.0 with the fix from FHIR/sushi#1653: a slice that constrains an
+# Install SUSHI with the fix from FHIR/sushi#1653: a slice that constrains an
 # extension copied from its slicing entry keeps the extension's profile in the
 # differential. Prints the directory that contains the sushi command.
-# Remove this script once a SUSHI release contains the fix.
+# The script follows the branch of the pull request, not a fixed commit, so that
+# changes from the review reach this build. Each run logs the commit it uses.
+# Remove this script once a SUSHI release contains the fix. Until then the branch
+# has to stay in the repository below.
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repository_url="https://github.com/glichtner/sushi"
-commit="e8e9d15d8ebb81489143c94a6440d2e9fedee434"
+branch="fix/cloned-extension-slice-profile"
+
+# An installation is kept per commit, so SUSHI is built again when the branch moves.
+if ! commit="$(git ls-remote --exit-code "$repository_url" "refs/heads/$branch" | cut -f1)"; then
+  echo "Cannot resolve the branch $branch of $repository_url" >&2
+  exit 1
+fi
 install_dir="$script_dir/input-cache/sushi/$commit"
 bin_dir="$install_dir/bin"
 
 if [[ ! -x "$bin_dir/sushi" ]]; then
-  echo "Building SUSHI from $repository_url at $commit" >&2
+  echo "Building SUSHI from $repository_url, branch $branch at $commit" >&2
   rm -rf "$install_dir"
   source_dir="$install_dir/source"
   git init --quiet "$source_dir"
@@ -31,5 +40,5 @@ EOF
   mv "$bin_dir/sushi.tmp" "$bin_dir/sushi"
 fi
 
-echo "Using $("$bin_dir/sushi" --version | tail -n 1), built from $repository_url at $commit" >&2
+echo "Using $("$bin_dir/sushi" --version | tail -n 1), built from $repository_url, branch $branch at $commit" >&2
 echo "$bin_dir"
