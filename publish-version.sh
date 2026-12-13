@@ -58,6 +58,10 @@ WEBROOT="${PUBLICATION_DIR}/webroot"
 TEMP_DIR="${PUBLICATION_DIR}/temp"
 HISTORY_DIR="${PUBLICATION_DIR}/history"
 TEMPLATES_DIR="${PUBLICATION_DIR}/templates"
+# awmf-template contains JavaScript for the pages. Since version 3.0.5 the Publisher
+# stops on a local template with scripts unless it is named as trusted. -go-publish
+# passes the option on to its own build.
+TRUST_TEMPLATE=(-trust-template '#awmf-template')
 
 # Read configuration from environment variables (set by CI) or sushi-config.yaml
 SUSHI_CONFIG="${SCRIPT_DIR}/sushi-config.yaml"
@@ -410,7 +414,7 @@ run_go_publish() {
     # STEP 1: Build the IG first (required before -go-publish)
     # -go-publish expects the IG to already be built with output/ and output/qa.json
     log_info "Building IG before publication..."
-    java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -ig "$SCRIPT_DIR" -publish "${CANONICAL}"
+    java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -ig "$SCRIPT_DIR" -publish "${CANONICAL}" "${TRUST_TEMPLATE[@]}"
 
     test -s "${SCRIPT_DIR}/output/package.tgz"
     if [ ! -f "${SCRIPT_DIR}/output/qa.json" ]; then
@@ -456,7 +460,8 @@ run_go_publish() {
         -history "$HISTORY_DIR" \
         -registry "${WEBROOT}/fhir-ig-list.json" \
         -temp "$TEMP_DIR" \
-        -templates "$TEMPLATES_DIR"
+        -templates "$TEMPLATES_DIR" \
+        "${TRUST_TEMPLATE[@]}"
 
     local exit_code=$?
 
@@ -789,7 +794,7 @@ run_simple_publish() {
     local publisher="${SCRIPT_DIR}/input-cache/publisher.jar"
     
     # Build the IG with -publish flag
-    java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -ig "$SCRIPT_DIR" -publish "${CANONICAL}"
+    java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -ig "$SCRIPT_DIR" -publish "${CANONICAL}" "${TRUST_TEMPLATE[@]}"
     test -s "${SCRIPT_DIR}/output/package.tgz"
     
     # Create version directory structure

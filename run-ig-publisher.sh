@@ -73,16 +73,21 @@ export PATH
 # Regenerate the Jekyll data file for the page includes from the current FSH.
 ./update-ig-data.sh
 
+# awmf-template contains JavaScript for the pages. Since version 3.0.5 the Publisher
+# stops on a local template with scripts unless it is named as trusted, and a CI
+# container starts without that record in ~/.fhir/fhir-settings.json.
+trust_template=(-trust-template '#awmf-template')
+
 if [ "$CI_BUILD" = true ]; then
   # CI build - no -publish flag generates "continuous build" banner
   echo "Running CI build..."
   set_release_label "ci-build"
-  java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -ig .
+  java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -ig . "${trust_template[@]}"
 else
   # Release build - with -publish flag generates "Downloaded Version" banner
   echo "Running release build..."
   set_release_label "qa-preview"
-  java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -ig . -publish "$targetUrl"
+  java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -ig . -publish "$targetUrl" "${trust_template[@]}"
 fi
 
 test -s output/package.tgz
