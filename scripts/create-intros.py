@@ -51,7 +51,7 @@ def write_reference_includes(
 # Paths
 # ---------------------------------------------------------------------------
 
-BASE = Path(os.path.realpath(__file__)).parent
+BASE = Path(os.path.realpath(__file__)).parent.parent
 INPUT = BASE / "input"
 OUTPUT_INTRO = INPUT / "intro-notes"
 DATA = INPUT / "data"

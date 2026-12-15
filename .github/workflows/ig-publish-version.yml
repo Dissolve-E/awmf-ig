@@ -118,7 +118,7 @@ jobs:
         env:
           PUBLISHER_VERSION: ${{ env.PUBLISHER_VERSION }}
         with:
-          args: ./source/publish-version.sh --web site --work work
+          args: ./source/scripts/publish-version.sh --web site --work work
 
       - name: List the changes on fhir.awmf.org
         run: |

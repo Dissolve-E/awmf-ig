@@ -59,7 +59,7 @@ jobs:
       - name: Build AWMF
         uses: docker://hl7fhir/ig-publisher-base:latest
         with:
-          args: ./run-ig-publisher.sh
+          args: ./scripts/run-ig-publisher.sh
 
       - name: Upload AWMF and dependency packages
         uses: actions/upload-artifact@v4

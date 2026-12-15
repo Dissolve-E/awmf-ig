@@ -3,7 +3,7 @@
 Versions are published to <http://fhir.awmf.org/awmf.ig> with the IG Publisher's
 `-go-publish` process, by the workflow *Publish IG Version*
 ([ig-publish-version.yml](.github/workflows/ig-publish-version.yml)), which runs
-[publish-version.sh](publish-version.sh). The CI build of `main` is published
+[publish-version.sh](scripts/publish-version.sh). The CI build of `main` is published
 separately at `ci-build/` by [ig-publish.yml](.github/workflows/ig-publish.yml).
 
 ## 1. Prepare the release in a pull request
@@ -101,7 +101,7 @@ Ruby and curl, as in the `hl7fhir/ig-publisher-base` image.
 ```sh
 rsync -a -e 'ssh -p 221' --exclude /ci-build/ \
   awmf_ig_publisher@register.awmf.org:./awmf.ig/ ../site/
-./publish-version.sh --web ../site --work ../work
+./scripts/publish-version.sh --web ../site --work ../work
 ```
 
 The script changes only `../site` and `../work`.

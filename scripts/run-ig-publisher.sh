@@ -2,11 +2,12 @@
 # Build the IG as the continuous integration build (releaseLabel ci-build).
 # Versions are published with publish-version.sh, see RELEASING.md.
 #
-# Usage: ./run-ig-publisher.sh
+# Usage: ./scripts/run-ig-publisher.sh
 
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")"
+# The scripts are in scripts/; the build runs in the root of the repository.
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dfile.encoding=UTF-8"
 
@@ -27,17 +28,17 @@ config_backup="$(mktemp input-cache/sushi-config.XXXXXX)"
 cp sushi-config.yaml "$config_backup"
 trap 'cp "$config_backup" sushi-config.yaml; rm -f "$config_backup"' EXIT
 
-./download-publisher.sh
+./scripts/download-publisher.sh
 publisher="$PWD/input-cache/publisher.jar"
 # Install the build.fhir.org packages of the EBM dependencies and add them to the downloads.
-./download-dependencies.sh
+./scripts/download-dependencies.sh
 
 # Build AWMF with the SUSHI fix from FHIR/sushi#1653.
-PATH="$(./install-sushi.sh):$PATH"
+PATH="$(./scripts/install-sushi.sh):$PATH"
 export PATH
 
 # Regenerate the Jekyll data file for the page includes from the current FSH.
-./update-ig-data.sh
+./scripts/update-ig-data.sh
 
 # awmf-template contains JavaScript for the pages. Since version 3.0.5 the Publisher
 # stops on a local template with scripts unless it is named as trusted, and a CI
@@ -48,4 +49,4 @@ set_release_label "ci-build"
 java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -ig . "${trust_template[@]}"
 
 test -s output/package.tgz
-./download-dependencies.sh --verify
+./scripts/download-dependencies.sh --verify

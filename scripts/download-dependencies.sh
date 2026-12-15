@@ -4,7 +4,7 @@
 # With --verify, check after the build that the package cache still holds them.
 set -euo pipefail
 
-repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 packages_dir="$repo_dir/input-cache/dependency-packages"
 assets_dir="$repo_dir/input/assets/dependencies"
 cache_root="$HOME/.fhir/packages"

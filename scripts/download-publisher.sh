@@ -2,8 +2,8 @@
 # Install the latest HL7 IG Publisher release, or the release in PUBLISHER_VERSION.
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cache="$script_dir/input-cache"
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cache="$repo_dir/input-cache"
 publisher="$cache/publisher.jar"
 repository_url="https://github.com/HL7/fhir-ig-publisher"
 version="${PUBLISHER_VERSION:-}"

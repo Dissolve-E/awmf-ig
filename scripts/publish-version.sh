@@ -2,7 +2,7 @@
 # Publish the version that publication-request.json describes with the IG Publisher's
 # -go-publish process. See RELEASING.md.
 #
-# Usage: ./publish-version.sh --web <dir> --work <dir>
+# Usage: ./scripts/publish-version.sh --web <dir> --work <dir>
 #
 #   --web   the complete website at the canonical, http://fhir.awmf.org/awmf.ig without
 #           ci-build/. -go-publish adds the new version and updates package-list.json,
@@ -14,7 +14,7 @@
 # repository for its builds. The script uploads nothing.
 set -euo pipefail
 
-repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # HL7/fhir-ig-history-template, master on 2026-11-04.
 history_template_commit="8a90b35a2d839cc463eaf3d1c04a02ea60abb998"
 
@@ -86,7 +86,7 @@ ruby -ryaml -rjson -e '
   abort errors.map { |error| "publication-request.json: #{error}" }.join("\n") unless errors.empty?
 ' "$web"
 
-./download-publisher.sh
+./scripts/download-publisher.sh
 publisher="$repo_dir/input-cache/publisher.jar"
 
 # Website configuration that -go-publish reads from the web folder. It is created only
@@ -162,13 +162,13 @@ printf '{\n  "guides" : []\n}\n' > "$work/fhir-ig-list.json"
 rm -rf "$work/temp" "$work/zips"
 
 # Install the build.fhir.org packages of the EBM dependencies and add them to the downloads.
-./download-dependencies.sh
+./scripts/download-dependencies.sh
 # Build AWMF with the SUSHI fix from FHIR/sushi#1653. The -go-publish builds run in the
 # same process and use it too.
-PATH="$(./install-sushi.sh):$PATH"
+PATH="$(./scripts/install-sushi.sh):$PATH"
 export PATH
 # Regenerate the Jekyll data file for the page includes from the current FSH.
-./update-ig-data.sh
+./scripts/update-ig-data.sh
 
 export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dfile.encoding=UTF-8"
 read -r version mode publication_path < <(ruby -rjson -e '
@@ -194,7 +194,7 @@ java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -go-publish \
   -templates "$repo_dir/publication/templates" \
   -zips "$work/zips" \
   "${trust_template[@]}"
-./download-dependencies.sh --verify
+./scripts/download-dependencies.sh --verify
 
 # Check the staged website before anything is uploaded.
 ruby -rjson -e '

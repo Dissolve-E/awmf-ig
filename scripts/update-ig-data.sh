@@ -4,7 +4,7 @@
 # ImplementationGuide that SUSHI generates. The file is not kept in git because
 # a committed copy drifted from the FSH (removed examples stayed listed).
 set -euo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 if ! command -v sushi >/dev/null 2>&1; then
   echo "sushi not found on PATH; cannot regenerate input/data/ig.yml" >&2

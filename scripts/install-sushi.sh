@@ -8,7 +8,7 @@
 # has to stay in the repository below.
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 repository_url="https://github.com/glichtner/sushi"
 branch="fix/cloned-extension-slice-profile"
 
@@ -17,7 +17,7 @@ if ! commit="$(git ls-remote --exit-code "$repository_url" "refs/heads/$branch" 
   echo "Cannot resolve the branch $branch of $repository_url" >&2
   exit 1
 fi
-install_dir="$script_dir/input-cache/sushi/$commit"
+install_dir="$repo_dir/input-cache/sushi/$commit"
 bin_dir="$install_dir/bin"
 
 if [[ ! -x "$bin_dir/sushi" ]]; then
