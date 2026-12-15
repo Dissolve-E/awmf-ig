@@ -26,7 +26,7 @@ concurrency:
 
 env:
   # Publish with a fixed Publisher release; change it deliberately.
-  PUBLISHER_VERSION: '3.0.2'
+  PUBLISHER_VERSION: '3.0.11'
   SSH_HOST: register.awmf.org
   SSH_TARGET: awmf_ig_publisher@register.awmf.org
   WEB_PATH: ./awmf.ig
