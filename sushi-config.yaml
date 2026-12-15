@@ -63,6 +63,8 @@ pages:
     title: Downloads
   examples.md:
     title: Examples
+  search.md:
+    title: Search
 menu:
   Home: index.html
   Profiles: profiles.html
@@ -70,6 +72,7 @@ menu:
   Code Systems: codesystems.html
   Value Sets: valuesets.html
   Examples: examples.html
+  Search: search.html
   Downloads: downloads.html
 # The parameters property represents IG.definition.parameter. Rather
 # than a list of code/value pairs (as in the ImplementationGuide
