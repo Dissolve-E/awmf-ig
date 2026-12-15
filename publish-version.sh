@@ -175,9 +175,13 @@ read -r version mode publication_path < <(ruby -rjson -e '
   request = JSON.parse(File.read("publication-request.json"))
   puts request.values_at("version", "mode", "path").join(" ")
 ')
+# awmf-template contains JavaScript for the pages. Since version 3.0.5 the Publisher
+# stops on a local template with scripts unless it is named as trusted. -go-publish
+# passes the option on to its own builds.
+trust_template=(-trust-template '#awmf-template')
 # -go-publish starts from a finished build of the source. Its own builds of a copy must
 # not report more errors, warnings or hints than this one.
-java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -ig . -publish "$publication_path"
+java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -ig . -publish "$publication_path" "${trust_template[@]}"
 test -s output/package.tgz
 test -s output/qa.json
 
@@ -188,7 +192,8 @@ java -Duser.home="$HOME" -Xmx6g -jar "$publisher" -go-publish \
   -registry "$work/fhir-ig-list.json" \
   -temp "$work/temp" \
   -templates "$repo_dir/publication/templates" \
-  -zips "$work/zips"
+  -zips "$work/zips" \
+  "${trust_template[@]}"
 ./download-dependencies.sh --verify
 
 # Check the staged website before anything is uploaded.
