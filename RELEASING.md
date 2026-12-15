@@ -56,7 +56,13 @@ The tag must be `v` followed by the version, and it must be on `main`.
 Run *Publish IG Version* with `release_ref` set to the tag and `publish` unchecked.
 The run downloads the website from the server, builds the IG and runs
 `-go-publish` on the copy. That means two builds for a working release and three
-for a milestone. Nothing is uploaded. Review:
+for a milestone. Nothing is uploaded.
+
+The run uses the latest release of the IG Publisher, as the CI build does;
+`qa.html` names the version. If a new Publisher release appears before the
+publication, run the dry run again.
+
+Review:
 
 - the job summary, which lists the files that would be uploaded per folder;
 - the artifact `publication-review-<tag>`: `qa.html`, the `-go-publish` log and

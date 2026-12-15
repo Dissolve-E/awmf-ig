@@ -25,8 +25,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Publish with a fixed Publisher release; change it deliberately.
-  PUBLISHER_VERSION: '3.0.11'
   SSH_HOST: register.awmf.org
   SSH_TARGET: awmf_ig_publisher@register.awmf.org
   WEB_PATH: ./awmf.ig
@@ -113,10 +111,9 @@ jobs:
           fi
           du -sh site
 
+      # publish-version.sh downloads the latest IG Publisher release, as the CI build does.
       - name: Build and stage the publication
         uses: docker://hl7fhir/ig-publisher-base@sha256:39509f4138197f0b93a99ed3ae00e6dce2bbd76df1a2e4e2bd6dec4180dc34b5
-        env:
-          PUBLISHER_VERSION: ${{ env.PUBLISHER_VERSION }}
         with:
           args: ./source/scripts/publish-version.sh --web site --work work
 
