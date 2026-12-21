@@ -100,7 +100,7 @@ To support structured representation of clinical questions, we provide profiles 
 | Name | FHIR Base Resource | Description |
 | ---- | ------------- | ----------- |
 | [Outcome Evidence][SD:Outcome Evidence] | [Evidence]({{ fhir_base_url }}evidence.html) | Representation of evidence for a specific outcome. |
-| [Citation List][SD:Citation List] | [Citation]({{ fhir_base_url }}citation.html) | Representation of a list of citations supporting recommendations or evidence. |
+| [Citation List][SD:Citation List] | [List]({{ fhir_base_url }}list.html) | Representation of a list of citations supporting recommendations or evidence. |
 {:.grid}
 
 ### Graphical Overview of the FHIR Resources
