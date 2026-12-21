@@ -24,7 +24,7 @@ publisher:
 dependencies:
   hl7.fhir.uv.ebm: current
   hl7.fhir.uv.ebm-incubator: current
-  hl7.fhir.uv.extensions.r5: 5.4.0
+  hl7.fhir.uv.extensions.r5: 5.4.1
 # The dependencies property corresponds to IG.dependsOn. The key is the
 # package id and the value is the version (or dev/current). For advanced
 # use cases, the value can be an object with keys for id, uri, and version.
