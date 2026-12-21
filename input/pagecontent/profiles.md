@@ -1,65 +1,110 @@
-### Profiles
+The profiles of this implementation guide, grouped by their use. Each profile page describes the use of the profile and shows its structure; the instances that conform to the profiles are listed on the [Examples](examples.html) page.
 
-#### Profiles related to Guidelines
+### Profiles related to Guidelines
 
-{% include profile-reference.md name='SD:Guideline' %}
-{% include profile-reference.md name='SD:Guideline Attachment' %}
-{% include profile-reference.md name='SD:Guideline Registry Record' %}
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include profile-reference.md id='awmf-guideline' %}
+{% include profile-reference.md id='guideline-attachment' %}
+{% include profile-reference.md id='awmf-text-section' %}
+{% include profile-reference.md id='guideline-registry-record' %}
+{% include profile-reference.md id='awmf-guideline-record-s1' %}
+{% include profile-reference.md id='awmf-guideline-record-s2e' %}
+{% include profile-reference.md id='awmf-guideline-record-s2k' %}
+{% include profile-reference.md id='awmf-guideline-record-s3' %}
+</tbody>
+</table>
 
-{% include profile-reference.md name='SD:AWMF S1 Guideline Registry Record' %}
-{% include profile-reference.md name='SD:AWMF S2e Guideline Registry Record' %}
-{% include profile-reference.md name='SD:AWMF S2k Guideline Registry Record' %}
-{% include profile-reference.md name='SD:AWMF S3 Guideline Registry Record' %}
+### Profiles related to Recommendations
 
-{% include profile-reference.md name='SD:Guideline Author' %}
-{% include profile-reference.md name='SD:Guideline Author Role' %}
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include profile-reference.md id='recommendation' %}
+</tbody>
+</table>
 
-#### Profiles related to Recommendations
+### Profiles related to Recommendation Justifications
 
-{% include profile-reference.md name='SD:Recommendation' %}
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include profile-reference.md id='recommendation-justification' %}
+{% include profile-reference.md id='recommendation-justification-awmf' %}
+{% include profile-reference.md id='recommendation-justification-expert-consensus' %}
+{% include profile-reference.md id='recommendation-justification-grade' %}
+{% include profile-reference.md id='recommendation-justification-oxford-2009' %}
+{% include profile-reference.md id='recommendation-justification-oxford-2011' %}
+{% include profile-reference.md id='recommendation-justification-sign' %}
+</tbody>
+</table>
 
-#### Profiles related to Recommendation Justifications
+### Profiles related to Evidence Assessment
 
-{% include profile-reference.md name='SD:Recommendation Justification' %}
-{% include profile-reference.md name='SD:Recommendation Justification AWMF' %}
-{% include profile-reference.md name='SD:Recommendation Justification Expert Consensus' %}
-{% include profile-reference.md name='SD:Recommendation Justification GRADE' %}
-{% include profile-reference.md name='SD:Recommendation Justification OXFORD 2009' %}
-{% include profile-reference.md name='SD:Recommendation Justification OXFORD 2011' %}
-{% include profile-reference.md name='SD:Recommendation Justification SIGN' %}
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include profile-reference.md id='evidence-assessment' %}
+</tbody>
+</table>
 
-#### Profiles related to Evidence Assessment
+#### Overall Evidence Assessment
 
-##### Overall Evidence Assessment
-{% include profile-reference.md name='SD:Evidence Overall Quality Assessment' %}
-{% include profile-reference.md name='SD:Evidence Overall Assessment GRADE' %}
-{% include profile-reference.md name='SD:Evidence Overall Assessment Oxford 2011' %}
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include profile-reference.md id='evidence-overall-quality-assessment' %}
+{% include profile-reference.md id='evidence-overall-assessment-grade' %}
+{% include profile-reference.md id='evidence-overall-assessment-oxford2011' %}
+</tbody>
+</table>
 
-##### Internal Validity Assessment
-{% include profile-reference.md name='SD:Evidence Internal Validity Assessment' %}
-{% include profile-reference.md name='SD:Evidence Internal Assessment AGREE II' %}
-{% include profile-reference.md name='SD:Evidence Internal Assessment AMSTAR 2' %}
-{% include profile-reference.md name='SD:Evidence Internal Assessment Cochrane Risk of Bias' %}
-{% include profile-reference.md name='SD:Evidence Internal Assessment ROBIS' %}
-{% include profile-reference.md name='SD:Evidence Internal Validity Assessment' %}
-{% include profile-reference.md name='SD:Evidence Overall Quality Assessment' %}
+#### Internal Validity Assessment
 
-#### Profiles related to PICO Questions
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include profile-reference.md id='evidence-internal-validity-assessment' %}
+{% include profile-reference.md id='evidence-internal-assessment-agreeii' %}
+{% include profile-reference.md id='evidence-internal-assessment-amstar2' %}
+{% include profile-reference.md id='evidence-internal-assessment-cochrane-rob' %}
+{% include profile-reference.md id='evidence-internal-assessment-robis' %}
+</tbody>
+</table>
 
-{% include profile-reference.md name='SD:PICO Question' %}
-{% include profile-reference.md name='SD:Conceptual Cohort Definition Comparator' %}
-{% include profile-reference.md name='SD:Conceptual Cohort Definition Intervention' %}
-{% include profile-reference.md name='SD:Conceptual Cohort Definition Outcome' %}
-{% include profile-reference.md name='SD:Conceptual Cohort Definition Population' %}
+### Profiles related to PICO Questions
 
-#### Profiles related to Organizations
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include profile-reference.md id='pico-question' %}
+{% include profile-reference.md id='conceptual-cohort-definition-population' %}
+{% include profile-reference.md id='conceptual-cohort-definition-intervention' %}
+{% include profile-reference.md id='conceptual-cohort-definition-comparator' %}
+{% include profile-reference.md id='conceptual-cohort-definition-outcome' %}
+</tbody>
+</table>
 
-{% include profile-reference.md name='SD:AWMF Member Organization' %}
-{% include profile-reference.md name='SD:Medical Society' %}
-{% include profile-reference.md name='SD:Patient Organization' %}
+### Profiles related to Organizations and Persons
 
-#### Other
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include profile-reference.md id='medical-society' %}
+{% include profile-reference.md id='awmf-member-organization' %}
+{% include profile-reference.md id='patient-organization' %}
+{% include profile-reference.md id='guideline-author' %}
+{% include profile-reference.md id='guideline-author-role' %}
+</tbody>
+</table>
 
-{% include profile-reference.md name='SD:Outcome Evidence' %}
-{% include profile-reference.md name='SD:Citation List' %}
+### Other Profiles
 
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include profile-reference.md id='outcome-evidence' %}
+{% include profile-reference.md id='citation-list' %}
+</tbody>
+</table>

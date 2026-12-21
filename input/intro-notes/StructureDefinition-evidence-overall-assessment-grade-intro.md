@@ -62,7 +62,7 @@ Example:
 
 ```fsh
 Instance: GRADEEvidenceExample
-InstanceOf: evidence-assessment-grade
+InstanceOf: evidence-overall-assessment-grade
 Usage: #example
 * artifactReference = Reference(MortalityOutcomeEvidence)
 * workflowStatus = #applied

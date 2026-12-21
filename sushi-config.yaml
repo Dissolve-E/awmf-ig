@@ -11,7 +11,7 @@ description: >
   This implementation guide, produced by the Dissolve-E project (G-BA grant 01VSF23021) in collaboration with the Association of the Scientific Medical Societies in Germany (AWMF), defines FHIR profiles, extensions, and guidance for a structured, FAIR, and interoperable representation of German clinical practice guidelines.   Built on EBMonFHIR and related international initiatives, it supports authoring workflows, version control, and seamless integration of guideline knowledge into clinical decision support, quality management, and research infrastructures.
 
 status: draft # draft | active | retired | unknown
-version: 0.2.0
+version: 0.3.0
 fhirVersion: 6.0.0-snapshot1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2024+
 releaseLabel: ci-build
@@ -109,8 +109,6 @@ parameters:
     - Composition/RR-TestTestInvAuthorLeadVsContrExclusive-Both-SHOULD-FAIL
     - Composition/RR-TestInvLeadingAuthorRefPerson-SHOULD-FAIL
     - Composition/RR-TestInvContribAuthorRefPerson-SHOULD-FAIL
-  # Publisher 3.0.0 crashes comparing R6 canonical resources without URLs.
-  #version-comparison: n/a
 #   excludettl: true
 #   validation: [allow-any-extensions, no-broken-links]
 #

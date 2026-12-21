@@ -82,6 +82,9 @@
 [SD:Artifact Contact (Extended)]: StructureDefinition-ext-artifact-extended-contact.html
 [SD:Author Language]: StructureDefinition-ext-author-language.html
 [SD:Citation List]: StructureDefinition-citation-list.html
+[SD:Composition Approval Date]: StructureDefinition-ext-composition-approval-date.html
+[SD:Composition Effective Period]: StructureDefinition-ext-composition-effective-period.html
+[SD:Composition Last Review Date]: StructureDefinition-ext-composition-last-review-date.html
 [SD:Conceptual Cohort Definition Comparator]: StructureDefinition-conceptual-cohort-definition-comparator.html
 [SD:Conceptual Cohort Definition Intervention]: StructureDefinition-conceptual-cohort-definition-intervention.html
 [SD:Conceptual Cohort Definition Outcome]: StructureDefinition-conceptual-cohort-definition-outcome.html
@@ -100,7 +103,8 @@
 [SD:Guideline]: StructureDefinition-awmf-guideline.html
 [SD:Guideline Attachment]: StructureDefinition-guideline-attachment.html
 [SD:Guideline Author]: StructureDefinition-guideline-author.html
-[SD:Guideline Author Role]: StructureDefinition-ext-guideline-author-role.html
+[SD:Guideline Author Role]: StructureDefinition-guideline-author-role.html
+[SD:Guideline Author Role Extension]: StructureDefinition-ext-guideline-author-role.html
 [SD:Guideline Registry Record]: StructureDefinition-guideline-registry-record.html
 [SD:Medical Society]: StructureDefinition-medical-society.html
 [SD:Medical Subject]: StructureDefinition-ext-medical-subject.html
@@ -121,10 +125,9 @@
 [SD:Recommendation Review Status]: StructureDefinition-ext-recommendation-review-status.html
 [SD:Registration Date]: StructureDefinition-ext-registration-date.html
 [SD:RelatesTo Label]: StructureDefinition-ext-relates-to-label.html
+[SD:Reusable text section]: StructureDefinition-awmf-text-section.html
 [SD:Section Coding]: StructureDefinition-ext-section-coding.html
 [SD:Section Intended Audience]: StructureDefinition-ext-section-intended-audience.html
 [SD:Section Keyword]: StructureDefinition-ext-section-keyword.html
 [SD:Section Language]: StructureDefinition-ext-section-language.html
 [SD:Submission Date]: StructureDefinition-ext-submission-date.html
-
-

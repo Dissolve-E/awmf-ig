@@ -39,7 +39,7 @@ Currently, this profile only implements specification of the rating system used.
 
 ```fsh
 Instance: AGREEIIAssessmentExample
-InstanceOf: evidence-assessment-agreeii
+InstanceOf: evidence-internal-assessment-agreeii
 Usage: #example
 * artifactReference = Reference(SourceGuideline)
 * workflowStatus = #applied

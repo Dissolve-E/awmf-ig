@@ -30,7 +30,7 @@ Currently, this profile only implements specification of the rating system used.
 
 ```fsh
 Instance: AMSTAR2AssessmentExample
-InstanceOf: evidence-assessment-amstar2
+InstanceOf: evidence-internal-assessment-amstar2
 Usage: #example
 * artifactReference = Reference(MySystematicReviewEvidence)
 * workflowStatus = #applied

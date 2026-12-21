@@ -1,3 +1,9 @@
+### Package
+
+The NPM package of this version of the implementation guide, with its profiles, extensions, terminology and examples, for validators and FSH projects:
+
+*   [package.tgz](../package.tgz)
+
 ### Definitions
 
 Format-specific definitions of the FHIR resources used in this Implementation Guide can be downloaded here.
@@ -6,14 +12,13 @@ Format-specific definitions of the FHIR resources used in this Implementation Gu
 *   [JSON](../definitions.json.zip)
 *   [TTL](../definitions.ttl.zip)
 
-
 ### Examples
 
 Examples of the FHIR resources used in this Implementation Guide can be downloaded here.
 
 *   [XML](../examples.xml.zip)
 *   [JSON](../examples.json.zip)
-*   [TTl](../examples.ttl.zip)
+*   [TTL](../examples.ttl.zip)
 
 ### Full Implementation Guide
 

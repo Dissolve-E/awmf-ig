@@ -103,22 +103,23 @@ To document AWMF quality assurance:
 
 ##### Related Guidelines and Documents
 
-Use `relatesTo` slices to link to related content:
+Use the `relatesTo` slices to link to related content.
+
+The slices are distinguished by `type` and by the EBMonFHIR `classifier` extension; both are fixed in the slices, so SUSHI fills them in. The optional [RelatesTo Label][SD:RelatesTo Label] extension carries a display text for the link.
 
 ```fsh
-// Related guideline
-* relatesTo[relatedGuideline]
-  * type = #similar-to
-  * extension[classifier].valueCodeableConcept = cs-related-artifact-types#related-guideline
+// Related guideline: a reslice of the EBMonFHIR slice similarTo
+* relatesTo[similarTo/relatedGuideline]
+  * extension[label].valueString = "Title of the related guideline"
+  * targetUri = "https://register.awmf.org/de/leitlinien/detail/020-020"
 
-// Dissemination website
+// Dissemination website: the classifier names the kind of website
 * relatesTo[disseminationWebsite]
-  * type = #documentation
-  * targetUri = "https://register.awmf.org/..."
+  * extension[classifier].valueCodeableConcept = cs-related-artifact-types#awmf-detail-page
+  * targetUri = "https://register.awmf.org/de/leitlinien/detail/020-013"
 
-// Replaces previous version
+// Replaces a previous version
 * relatesTo[replacesGuideline]
-  * type = #replaces
   * targetReference = Reference(OldGuideline)
 ```
 

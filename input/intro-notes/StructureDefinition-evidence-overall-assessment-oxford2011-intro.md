@@ -30,7 +30,7 @@ Currently, this profile only implements specification of the rating system used.
 
 ```fsh
 Instance: Oxford2011EvidenceExample
-InstanceOf: evidence-assessment-oxford2011
+InstanceOf: evidence-overall-assessment-oxford2011
 Usage: #example
 * artifactReference = Reference(MyOutcomeEvidence)
 * workflowStatus = #applied

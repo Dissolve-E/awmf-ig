@@ -21,68 +21,61 @@ This is achieved by combining two linked `ArtifactAssessment` profiles:
 1. `RecommendationJustification`: summarizes how a recommendation was derived, including consensus strength and outcome-specific evidence summaries.
 2. `EvidenceAssessment`: evaluates the certainty of the evidence for a specific outcome, and optionally for individual studies.
 
-Each outcome that contributed to the recommendation is documented as a separate `content[evidence]` entry in the `RecommendationJustification`. This entry then references a corresponding `EvidenceAssessment` resource.
+Each outcome that contributed to the recommendation is documented as a separate `content[evidenceRating]` entry in the `RecommendationJustification`. Its `overallQualityOfEvidence` component references the corresponding `EvidenceAssessment` resource.
 
 ##### Example: Linking Evidence to a Recommendation
 
 The following example shows how a justification can link multiple outcome-specific evidence ratings to one recommendation:
 
-```
+```fsh
 Instance: JustificationExample
 InstanceOf: recommendation-justification
-* artifactReference = Reference(GuidelineRecommendation/rec-001)
-* workflowStatus = #applied
+Usage: #example
+* artifactReference = Reference(RecommendationExample)
 
 * content[recommendationRating]
-  * component[strengthOfRecommendation].classifier = $cs-ebm-ig#strong
-  * component[directionOfRecommendation].classifier = $vs-direction-of-recommendation#for
-  * component[levelOfConsensus].classifier = vs-level-of-consensus#broad
+  * component[strengthOfRecommendation].classifier = cs-recommendation-strength-awmf#A "Strong Recommendation"
+  * component[directionOfRecommendation].classifier = cs-recommendation-direction#for "For"
+  * component[levelOfConsensus].classifier = cs-level-of-consensus#strong-consensus "Strong consensus"
 
-* content[evidence][+]
-  * type = $cs-ebm-ig#evidence
-  * relatesTo
-    * type = $cs-related-artifact-type#justification
-    * targetReference = Reference(EvidenceAssessment/mortality)
+* content[evidenceRating][+]
+  * component[ratingSystem].classifier = $cs-evidence-rating-system#GRADE "GRADE"
+  * component[levelOfEvidence].classifier = $cs-certainty-rating#moderate "Moderate quality"
+  * component[outcome].relatesTo.targetReference = Reference(OutcomeMortality)
+  * component[overallQualityOfEvidence].relatesTo.targetReference = Reference(EvidenceAssessmentMortality)
 
-* content[evidence][+]
-  * type = $cs-ebm-ig#evidence
-  * relatesTo
-    * type = $cs-related-artifact-type#justification
-    * targetReference = Reference(EvidenceAssessment/hospitalStay)
+* content[evidenceRating][+]
+  * component[ratingSystem].classifier = $cs-evidence-rating-system#GRADE "GRADE"
+  * component[levelOfEvidence].classifier = $cs-certainty-rating#low "Low quality"
+  * component[outcome].relatesTo.targetReference = Reference(OutcomeHospitalStay)
+  * component[overallQualityOfEvidence].relatesTo.targetReference = Reference(EvidenceAssessmentHospitalStay)
 ```
 
 This structure supports separate evaluation of the certainty of evidence for each relevant outcome (e.g., mortality, hospital stay).
 
 ##### Example: Certainty of Evidence for an Outcome
 
-Each `EvidenceAssessment` references the structured outcome evidence and provides a rating of the certainty of evidence (e.g., GRADE).
+Each `EvidenceAssessment` references the structured outcome evidence and rates the certainty of evidence, here with the GRADE profile ([Evidence Overall Assessment GRADE][SD:Evidence Overall Assessment GRADE]).
 
-```
-Instance: CertaintyMortality
-InstanceOf: certainty-of-evidence-rating
-* artifactReference = Reference(OutcomeEvidence/mortality-effect)
-* workflowStatus = #applied
-
-* content[ratingSystem]
-  * classifier = $cs-evidence-rating-system#GRADE
-
-* content[overall]
-  * classifier = $cs-certainty-rating#moderate
+```fsh
+Instance: EvidenceAssessmentMortality
+InstanceOf: evidence-overall-assessment-grade
+Usage: #example
+* artifactReference = Reference(OutcomeEvidenceMortality)
+* content[overall].classifier = $cs-certainty-rating#moderate "Moderate quality"
 ```
 
 This pattern supports consistent documentation of certainty across outcomes and recommendations.
 
 ##### Optional: Referencing Individual Studies
 
-If individual studies were assessed separately, each can be linked as a `component` within the corresponding `content[evidence]` in the `RecommendationJustification`:
+If individual studies were assessed separately, their assessments are referenced from the same `content[evidenceRating]` entry as further `overallQualityOfEvidence` components:
 
-```
-* content[evidence][+]
-  * type = $cs-ebm-ig#evidence
-  * relatesTo.targetReference = Reference(EvidenceAssessment/summary-mortality)
-  * component[+]
-    * type = $cs-ebm-ig#evidence
-    * relatesTo.targetReference = Reference(EvidenceAssessment/study123)
+```fsh
+* content[evidenceRating][+]
+  * component[outcome].relatesTo.targetReference = Reference(OutcomeMortality)
+  * component[overallQualityOfEvidence][+].relatesTo.targetReference = Reference(EvidenceAssessmentMortality)
+  * component[overallQualityOfEvidence][+].relatesTo.targetReference = Reference(EvidenceAssessmentStudy123)
 ```
 
 This structure enables separation of outcome-level summaries from individual study-level ratings, while still maintaining linkages between them.

@@ -1,55 +1,82 @@
+The value sets defined in this implementation guide. Most of them select codes from the [Code Systems](codesystems.html) of the guide.
+
 ### Value Sets related to Guidelines
 
-{% include valueset-reference.md name='VS:AWMF Guideline Class' %}
-{% include valueset-reference.md name='VS:AWMF Guideline Status' %}
-{% include valueset-reference.md name='VS:Body System Conditions' %}
-{% include valueset-reference.md name='VS:Care Level' %}
-{% include valueset-reference.md name='VS:Care Stage' %}
-{% include valueset-reference.md name='VS:Clinical Application Type' %}
-{% include valueset-reference.md name='VS:Content Types' %}
-{% include valueset-reference.md name='VS:Dissemination Website' %}
-{% include valueset-reference.md name='VS:Encounter Type' %}
-{% include valueset-reference.md name='VS:Guideline Author Role' %}
-{% include valueset-reference.md name='VS:Guideline Contact Point VS' %}
-{% include valueset-reference.md name='VS:Guideline Release Type' %}
-{% include valueset-reference.md name='VS:Guideline Sections' %}
-{% include valueset-reference.md name='VS:Medical Subject Categories' %}
-{% include valueset-reference.md name='VS:Recommendation Tags' %}
-{% include valueset-reference.md name='VS:Remark Type' %}
-{% include valueset-reference.md name='VS:Target Patient Group' %}
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include valueset-reference.md id='vs-awmf-guideline-class' %}
+{% include valueset-reference.md id='vs-awmf-guideline-status' %}
+{% include valueset-reference.md id='vs-body-system-conditions' %}
+{% include valueset-reference.md id='vs-care-level' %}
+{% include valueset-reference.md id='vs-care-stage' %}
+{% include valueset-reference.md id='vs-clinical-application-type' %}
+{% include valueset-reference.md id='vs-content-types' %}
+{% include valueset-reference.md id='vs-dissemination-website' %}
+{% include valueset-reference.md id='vs-encounter-type' %}
+{% include valueset-reference.md id='vs-guideline-author-role' %}
+{% include valueset-reference.md id='vs-guideline-contact-point' %}
+{% include valueset-reference.md id='vs-guideline-release-type' %}
+{% include valueset-reference.md id='vs-guideline-sections' %}
+{% include valueset-reference.md id='vs-medical-subject-categories' %}
+{% include valueset-reference.md id='vs-remark-type' %}
+{% include valueset-reference.md id='vs-target-patient-group' %}
+</tbody>
+</table>
 
-#### Value Sets related to Recommendations
+### Value Sets related to Recommendations
 
-{% include valueset-reference.md name='VS:Intended Audience Value Set' %}
-{% include valueset-reference.md name='VS:Level Of Consensus' %}
-{% include valueset-reference.md name='VS:Recommendation Direction' %}
-{% include valueset-reference.md name='VS:Recommendation Review Status Value Set' %}
-{% include valueset-reference.md name='VS:Recommendation Strength (AWMF) ValueSet' %}
-{% include valueset-reference.md name='VS:Recommendation Synthesis Type' %}
-{% include valueset-reference.md name='VS:Recommendation Tags' %}
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include valueset-reference.md id='vs-intended-audience' %}
+{% include valueset-reference.md id='vs-level-of-consensus' %}
+{% include valueset-reference.md id='vs-recommendation-direction' %}
+{% include valueset-reference.md id='vs-recommendation-review-status' %}
+{% include valueset-reference.md id='vs-recommendation-strength-awmf' %}
+{% include valueset-reference.md id='vs-recommendation-synthesis-type' %}
+{% include valueset-reference.md id='vs-recommendation-tags' %}
+</tbody>
+</table>
 
-#### Value Sets related to Ratings
+### Value Sets related to PICO Questions
 
-{% include valueset-reference.md name='VS:AGREE II Domains Value Set' %}
-{% include valueset-reference.md name='VS:AMSTAR 2 Confidence Ratings Value Set' %}
-{% include valueset-reference.md name='VS:OCEBM 2009 Levels of Evidence Value Set' %}
-{% include valueset-reference.md name='VS:OCEBM 2011 Levels of Evidence Value Set' %}
-{% include valueset-reference.md name='VS:PICO related terms' %}
-{% include valueset-reference.md name='VS:ROBIS Judgment of Risk of Bias Value Set' %}
-{% include valueset-reference.md name='VS:ROBIS Risk of Bias Domains Value Set' %}
-{% include valueset-reference.md name='VS:RoB2 Overall Judgment ValueSet' %}
-{% include valueset-reference.md name='VS:SIGN Grade of Recommendation Value Set' %}
-{% include valueset-reference.md name='VS:SIGN Level of Evidence Value Set' %}
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include valueset-reference.md id='vs-pico' %}
+</tbody>
+</table>
 
-##### Value Sets related to GRADE
+### Value Sets related to Ratings
 
-{% include valueset-reference.md name='VS:Rating Acceptability' %}
-{% include valueset-reference.md name='VS:Rating Benefits And Harms' %}
-{% include valueset-reference.md name='VS:Rating Certainty Of Evidence' %}
-{% include valueset-reference.md name='VS:Rating Concern Degree' %}
-{% include valueset-reference.md name='VS:Rating Equity' %}
-{% include valueset-reference.md name='VS:Rating Feasibility' %}
-{% include valueset-reference.md name='VS:Rating Preference And Values' %}
-{% include valueset-reference.md name='VS:Rating Resources' %}
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include valueset-reference.md id='vs-agree-ii-domains' %}
+{% include valueset-reference.md id='vs-amstar2-confidence-ratings' %}
+{% include valueset-reference.md id='vs-ocebm-2009-levels-of-evidence' %}
+{% include valueset-reference.md id='ocebm-2011-levels-of-evidence-vs' %}
+{% include valueset-reference.md id='vs-rob-2-overall-judgment' %}
+{% include valueset-reference.md id='vs-robis-judgment-of-risk-of-bias' %}
+{% include valueset-reference.md id='vs-robis-risk-of-bias-domains' %}
+{% include valueset-reference.md id='vs-sign-grade-of-recommendation' %}
+{% include valueset-reference.md id='vs-sign-level-of-evidence' %}
+</tbody>
+</table>
 
+#### Value Sets related to GRADE
 
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include valueset-reference.md id='vs-rating-acceptability' %}
+{% include valueset-reference.md id='vs-rating-benefits-and-harms' %}
+{% include valueset-reference.md id='vs-rating-certainty-of-evidence' %}
+{% include valueset-reference.md id='vs-rating-concern-degree' %}
+{% include valueset-reference.md id='vs-rating-equity' %}
+{% include valueset-reference.md id='vs-rating-feasibility' %}
+{% include valueset-reference.md id='vs-rating-preference-and-values' %}
+{% include valueset-reference.md id='vs-rating-resources' %}
+</tbody>
+</table>
