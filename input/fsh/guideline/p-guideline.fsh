@@ -71,7 +71,7 @@ Description: "Clinical Practice Guideline"
   * code.coding = cs-guideline-sections#consensus-protocol "Consensus Protocol"
   * insert rs-language-section-nested
 
-// Language for each section and nested sections until level 6 (#P2.3.2.21, #P2.1.9)
+// Language for each section and its nested text sections at any depth (#P2.3.2.21, #P2.1.9)
 * section[text]
   * insert rs-language-section-nested
 * section[summary]

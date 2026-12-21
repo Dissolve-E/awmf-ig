@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
-# Install SUSHI with the fix from FHIR/sushi#1653: a slice that constrains an
-# extension copied from its slicing entry keeps the extension's profile in the
-# differential. Prints the directory that contains the sushi command.
-# The script follows the branch of the pull request, not a fixed commit, so that
-# changes from the review reach this build. Each run logs the commit it uses.
-# Remove this script once a SUSHI release contains the fix. Until then the branch
-# has to stay in the repository below.
+# Install SUSHI from a branch of the fork below and print the directory that
+# contains the sushi command. The released SUSHI cannot build this guide:
+# - FHIR/sushi#1671 (open): instances of profiles that use the contentReferenceProfile
+#   extension, as the nested text sections do (rs-language-section-nested);
+# - FHIR/sushi#1653 (merged, not released): a slice that constrains an extension
+#   copied from its slicing entry keeps the extension's profile in the differential.
+# The branch stays on a tested commit of the pull request and is moved by hand, so
+# a rebase or a review change of the pull request does not change this build.
+# Each run logs the commit it uses. Remove this script once a SUSHI release
+# contains both changes. Until then the branch has to stay in the repository below.
 set -euo pipefail
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 repository_url="https://github.com/glichtner/sushi"
-branch="fix/cloned-extension-slice-profile"
+branch="build/awmf-ig"
 
 # An installation is kept per commit, so SUSHI is built again when the branch moves.
 if ! commit="$(git ls-remote --exit-code "$repository_url" "refs/heads/$branch" | cut -f1)"; then
