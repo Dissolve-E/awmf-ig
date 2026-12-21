@@ -27,7 +27,9 @@
   border: 1px solid var(--apv-border); border-radius: 4px; margin: 20px 0;
   background: var(--apv-surface); color: var(--apv-color, inherit);
   font-family: var(--apv-font-family, inherit); font-size: var(--apv-font-size, inherit);
-  line-height: var(--apv-line-height, normal); overflow: hidden;
+  line-height: var(--apv-line-height, normal);
+  /* clip rounds the corners like hidden but leaves the page as the scroller, so the tools and the table header can stick to the window. */
+  overflow: hidden; overflow: clip;
 }
 .apv *, .apv *::before, .apv *::after { box-sizing: border-box; font-family: inherit; }
 .apv button, .apv input { font: inherit; }
@@ -43,15 +45,17 @@
 .apv-common { display: inline-flex; align-items: center; gap: 5px; margin: 0; white-space: nowrap; font-weight: normal; }
 .apv-common input { accent-color: var(--navbar-bg-color, Highlight); margin: 0; }
 .apv-common:has(input:disabled) { opacity: .5; }
-.apv-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; padding: 0 20px 12px; }
+.apv-tools { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: -12px; padding: 12px 20px; background: var(--apv-surface); }
 .apv-search { flex: 1; min-width: 200px; max-width: 400px; border: 1px solid var(--apv-border); border-radius: 4px; padding: 7px 10px; color: inherit; background: var(--apv-surface); }
 .apv-text-button { border: 0; background: transparent; color: var(--link-color, LinkText); padding: 4px 0; }
 .apv-description { margin: 0 !important; padding: 0 20px 14px; font: inherit; }
-.apv-scroll { overflow: auto; max-height: 76vh; border-top: 1px solid var(--apv-border); }
+/* The table scrolls with the page. The script sets --apv-head-top to the height of the tools above the header. */
+.apv-scroll { border-top: 1px solid var(--apv-border); }
 .apv .apv-table { width: 100%; min-width: 860px; border-collapse: collapse; margin: 0; background: var(--apv-surface); color: var(--apv-table-color, inherit); font-family: var(--apv-table-font-family, inherit); font-size: var(--apv-table-font-size, inherit); line-height: var(--apv-table-line-height, normal); }
 .apv .apv-table * { font-family: inherit; font-size: inherit; line-height: inherit; }
-.apv .apv-table th { position: sticky; top: 0; z-index: 1; background: var(--apv-soft); color: var(--breadcrumb-text-color, inherit); text-align: start; padding: 7px 8px; border: 0; border-bottom: 1px solid var(--apv-border); }
+.apv .apv-table th { position: sticky; top: var(--apv-head-top, 0px); z-index: 1; background: var(--apv-soft); color: var(--breadcrumb-text-color, inherit); text-align: start; padding: 7px 8px; border: 0; border-bottom: 1px solid var(--apv-border); }
 .apv .apv-table td { padding: 2px 8px; vertical-align: top; border: 0; }
+.apv .apv-table tr { scroll-margin-top: calc(var(--apv-head-top, 0px) + 40px); }
 .apv .apv-table tr:hover td { background: var(--ig-header-color, Canvas); }
 .apv .apv-name { position: relative; width: 30%; white-space: nowrap; --apv-branch-y: 11px; }
 .apv-name-inner { position: relative; display: flex; align-items: center; gap: 3px; min-height: 18px; }
@@ -59,6 +63,9 @@
 .apv-tree-stem { position: absolute; top: 0; bottom: 0; border-inline-start: 1px dotted var(--stripe-bg-color, GrayText); }
 .apv-tree-branch { position: absolute; top: var(--apv-branch-y); width: 18px; border-top: 1px dotted var(--stripe-bg-color, GrayText); }
 .apv-tree-leaf { width: 28px; }
+/* The script fits the stems to the rows in view: the last row below an element ends at its branch, an open element goes on below its toggle. */
+.apv-tree-stem.apv-tree-end { bottom: auto; height: var(--apv-branch-y); }
+.apv-tree-stem.apv-tree-down { top: calc(var(--apv-branch-y) + 7px); }
 .apv .apv-name .apv-element-label { color: inherit; text-decoration: none; }
 .apv[data-mode="hybrid"] .apv-name .apv-element-label.apv-field-inherited { color: var(--apv-muted); }
 .apv .apv-name a:hover { color: var(--apv-link-color, LinkText); text-decoration: underline; }
@@ -102,4 +109,6 @@
 .apv-popover .apv-value { font-family: ui-monospace, monospace; font-size: .95em; line-height: 1.5; }
 .apv-popover .apv-value code { font-family: inherit; font-size: inherit; line-height: inherit; }
 @media (max-width: 650px) { .apv-toolbar { align-items: flex-start; } .apv-controls { width: 100%; justify-content: space-between; } }
-@media print { .apv-scroll { overflow: visible; max-height: none; } .apv-tools, .apv-popover { display: none; } .apv .apv-table th { position: static; } }
+/* Too narrow for the table: it scrolls sideways in its frame, and nothing sticks. */
+@media (max-width: 991px) { .apv-scroll { overflow-x: auto; } .apv-tools { position: static; } }
+@media print { .apv-scroll { overflow: visible; } .apv-tools, .apv-popover { display: none; } .apv .apv-table th { position: static; } }
