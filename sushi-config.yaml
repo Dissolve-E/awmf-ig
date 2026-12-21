@@ -85,6 +85,11 @@ parameters:
   # Several dependency packages provide the same canonicals in different versions
   # (e.g. hl7.fhir.uv.extensions 5.2.0 and 5.3.0); pin those references to one version.
   pin-canonicals: pin-multiples
+  # By default every build compares the IG with the last version in the package-list.json
+  # of the canonical. awmf.ig is on no package server, and the dependencies of 0.2.0
+  # (FHIR 6.0.0-ballot3, hl7.fhir.uv.ebm#ci-build) cannot be loaded any more, so the
+  # comparison only fails. Switch it on again once a released version can be resolved.
+  version-comparison: n/a
   # The SHOULD-FAIL examples are invalid on purpose. The Publisher validates them as
   # test cases against their profile and reports an error only if one of them passes;
   # they are left out of the regular example validation.
