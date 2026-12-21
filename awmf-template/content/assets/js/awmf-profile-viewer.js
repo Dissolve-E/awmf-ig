@@ -20,7 +20,10 @@
       common: row.dataset.common === "true",
       excluded: row.dataset.excluded === "true",
       toggle: row.querySelector("button.apv-toggle"),
-      details: row.querySelector("template.apv-detail-content")
+      details: row.querySelector("template.apv-detail-content"),
+      lines: row.querySelector(".apv-tree-lines"),
+      stem: row.querySelector(".apv-tree-stem"),
+      visible: !row.hidden && !row.classList.contains("apv-initial-hidden")
     }));
     const byId = new Map(nodes.map(node => [node.id, node]));
     const roots = [];
@@ -123,6 +126,33 @@
       }, 200);
     }
 
+    // Which rows are in view decides the tree lines: a stem ends at the last row below an
+    // element, and it runs on through the rows nested in an element with a later sibling.
+    function drawTree() {
+      const last = new Map();
+      for (const node of nodes) if (node.visible && node.parent) last.set(node.parent, node);
+      for (const node of nodes) {
+        if (!node.visible) continue;
+        node.stem?.classList.toggle("apv-tree-end", last.get(node.parent) === node);
+        const extra = [];
+        for (let step = node.parent; step?.parent; step = step.parent) {
+          if (step.stem && last.get(step.parent) !== step) extra.push({ offset: step.stem.style.insetInlineStart, kind: "" });
+        }
+        const below = last.get(node)?.stem;
+        if (below) extra.push({ offset: below.style.insetInlineStart, kind: " apv-tree-down" });
+        const key = extra.map(item => item.offset + item.kind).join("|");
+        if (key === (node.tree || "")) continue;
+        node.tree = key;
+        for (const stem of node.lines.querySelectorAll(".apv-tree-extra")) stem.remove();
+        for (const item of extra) {
+          const stem = document.createElement("span");
+          stem.className = `apv-tree-stem apv-tree-extra${item.kind}`;
+          stem.style.insetInlineStart = item.offset;
+          node.lines.append(stem);
+        }
+      }
+    }
+
     function update() {
       closeDetails();
       viewer.dataset.mode = state.mode;
@@ -174,6 +204,7 @@
       empty.hidden = visibleCount !== 0;
       empty.dataset.visible = String(visibleCount === 0);
       count.textContent = `${visibleCount} / ${nodes.length} elements`;
+      drawTree();
     }
 
     function chooseMode(mode) {
@@ -309,7 +340,14 @@
       if (!pinned) closeDetails();
       else if (visible) positionDetails();
     }, true);
-    // The default view is already rendered in the HTML; do not redraw it on load.
+    // The tools stay at the top of the window while the page scrolls; the table header sticks below them.
+    const tools = viewer.querySelector(".apv-tools");
+    new ResizeObserver(() => {
+      const stuck = getComputedStyle(tools).position === "sticky";
+      viewer.style.setProperty("--apv-head-top", `${stuck ? tools.offsetHeight : 0}px`);
+    }).observe(tools);
+    // The default view is already rendered in the HTML; only its tree lines are fitted on load.
+    drawTree();
     viewer.dataset.enhanced = "true";
     followHash();
   }
