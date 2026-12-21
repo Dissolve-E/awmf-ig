@@ -5,6 +5,14 @@
   {%- unless apv_element.definition -%}{%- assign apv_definition_key = '|short|' -%}{%- assign apv_definition_text = apv_element.short -%}{%- assign apv_definition_primitive = apv_element._short -%}{%- endunless -%}
   <section class="apv-detail-section{% unless apv_diff_keys contains apv_definition_key %} apv-field-inherited{% endunless %}"><div class="apv-detail-heading" role="heading" aria-level="5">Definition</div><p>{%- include awmf-profile-text.html text=apv_definition_text primitive=apv_definition_primitive -%}</p></section>
 {%- endif -%}
+{%- if apv_recursive_value -%}
+  <section class="apv-detail-section{% unless apv_recursive_diff %} apv-field-inherited{% endunless %}"><div class="apv-detail-heading" role="heading" aria-level="5">Recursive profile</div><p>
+  {%- capture apv_recursive_link -%}{%- include awmf-profile-recursive.html -%}{%- endcapture -%}
+  {%- if apv_recursive_inherited -%}Inside <code>{{ apv_recursive_from | escape }}</code>, this element follows {{ apv_recursive_link }}: it is defined there, below <code>{{ apv_recursive_element | escape }}</code>. Its content reference <code>{{ apv_element.contentReference | escape }}</code> names the base definition only.
+  {%- else -%}This element follows <code>{{ apv_recursive_element | escape }}</code> of {{ apv_recursive_link }}. The elements nested in it are defined there, so the same rules can repeat at any depth.
+  {%- endif -%}
+  </p></section>
+{%- endif -%}
 {%- for apv_property in apv_element -%}
   {%- assign apv_fixed_prefix = apv_property[0] | slice: 0, 5 -%}
   {%- assign apv_pattern_prefix = apv_property[0] | slice: 0, 7 -%}
