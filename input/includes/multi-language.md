@@ -15,23 +15,24 @@ This structure is preferred over translation extensions (e.g., `content.translat
 
 ##### Example: Multi-Language Section
 
-```
+```fsh
 * section[introduction]
-  * section[+]
-    * code = cs-guideline-sections#overview
+  * section[text][+]
     * section[language][+]
-      * extension[ext-section-language].valueCode = #de
+      * extension[language].valueCode = #de
       * title = "Übersicht der Empfehlungen und Statements"
       * insert narrative([[Übersicht der Empfehlungen und Statements]])
     * section[language][+]
-      * extension[ext-section-language].valueCode = #en
+      * extension[language].valueCode = #en
       * title = "Overview of Recommendations and Statements"
       * insert narrative([[Overview of Recommendations and Statements]])
     * section[language][+]
-      * extension[ext-section-language].valueCode = #ar
+      * extension[language].valueCode = #ar
       * title = "نظرة عامة على التوصيات والبيانات"
       * insert narrative-rtl([[نظرة عامة على التوصيات والبيانات]])
 ```
+
+Text sections (`section[text]`) can nest to any depth; the [Reusable text section][SD:Reusable text section] profile defines the rules that apply at every level.
 
 ##### Design Considerations
 

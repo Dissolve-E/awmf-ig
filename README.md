@@ -49,11 +49,11 @@ rendering and its verification with the standard IG Publisher/Jekyll build.
 
 We welcome contributions to enhance the Implementation Guide. Please follow the steps below:
 
-1. Add a issue to the repository describing the proposed change.
+1. Add an issue to the repository describing the proposed change.
 
 ## License
 
-The contents of this repository is licensed under the Creative Commonse Attribution 4.0 International License (CA BY 4.0) 
+The contents of this repository is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0) 
 
 ## Acknowledgments
 

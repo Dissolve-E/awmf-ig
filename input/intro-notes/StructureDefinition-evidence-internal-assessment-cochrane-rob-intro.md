@@ -30,7 +30,7 @@ Currently, this profile only implements specification of the rating system used.
 
 ```fsh
 Instance: CochraneRoBExample
-InstanceOf: evidence-assessment-cochrane-rob
+InstanceOf: evidence-internal-assessment-cochrane-rob
 Usage: #example
 * artifactReference = Reference(MyRCTEvidence)
 * workflowStatus = #applied

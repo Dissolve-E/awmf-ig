@@ -30,7 +30,7 @@ Currently, this profile only implements specification of the rating system used.
 
 ```fsh
 Instance: ROBISAssessmentExample
-InstanceOf: evidence-assessment-robis
+InstanceOf: evidence-internal-assessment-robis
 Usage: #example
 * artifactReference = Reference(MySystematicReviewEvidence)
 * workflowStatus = #applied

@@ -1,41 +1,66 @@
+The code systems defined in this implementation guide. The [Value Sets](valuesets.html) page lists the value sets that select codes from them.
+
 ### General Code Systems
 
-{% include codesystem-reference.md name='CS:AWMF Guideline Class' %}
-{% include codesystem-reference.md name='CS:AWMF Guideline Status' %}
-{% include codesystem-reference.md name='CS:Body System Conditions' %}
-{% include codesystem-reference.md name='CS:Care Setting' %}
-{% include codesystem-reference.md name='CS:Clinical Application Type' %}
-{% include codesystem-reference.md name='CS:Contact Point' %}
-{% include codesystem-reference.md name='CS:Guideline Author Role' %}
-{% include codesystem-reference.md name='CS:Guideline Release Type' %}
-{% include codesystem-reference.md name='CS:Guideline Sections' %}
-{% include codesystem-reference.md name='CS:Level of Consensus' %}
-{% include codesystem-reference.md name='CS:Medical Subject Categories' %}
-{% include codesystem-reference.md name='CS:Recommendation Synthesis Type' %}
-{% include codesystem-reference.md name='CS:Recommendation Tags' %}
-{% include codesystem-reference.md name='CS:Related Artifact Types' %}
-{% include codesystem-reference.md name='CS:Remark Type' %}
-{% include codesystem-reference.md name='CS:RoB2 Overall Judgment' %}
-{% include codesystem-reference.md name='CS:Target Patient Group' %}
-{% include codesystem-reference.md name='CS:awmf' %}
-
-### Code Systems related to Ratings
-
-{% include codesystem-reference.md name='CS:AGREE II Domains' %}
-{% include codesystem-reference.md name='CS:AMSTAR 2 Overall Confidence Ratings' %}
-{% include codesystem-reference.md name='CS:Evidence Rating System Code System' %}
-{% include codesystem-reference.md name='CS:OCEBM 2011 Levels of Evidence' %}
-{% include codesystem-reference.md name='CS:Recommendation Strength (AWMF)' %}
-{% include codesystem-reference.md name='CS:RoB2 Overall Judgment' %}
-{% include codesystem-reference.md name='CS:ROBIS Judgment of Risk of Bias' %}
-{% include codesystem-reference.md name='CS:ROBIS Risk of Bias Domains' %}
-
-#### Code Systems related to Grades
-
-{% include codesystem-reference.md name='CS:Evidence To Decision Certainty Rating' %}
-{% include codesystem-reference.md name='CS:Evidence To Decision Certainty type' %}
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include codesystem-reference.md id='cs-awmf' %}
+{% include codesystem-reference.md id='cs-awmf-guideline-class' %}
+{% include codesystem-reference.md id='cs-awmf-guideline-status' %}
+{% include codesystem-reference.md id='cs-body-systems-conditions' %}
+{% include codesystem-reference.md id='cs-care-setting' %}
+{% include codesystem-reference.md id='cs-clinical-application-type' %}
+{% include codesystem-reference.md id='cs-contact-point' %}
+{% include codesystem-reference.md id='cs-guideline-author-role' %}
+{% include codesystem-reference.md id='cs-guideline-release-type' %}
+{% include codesystem-reference.md id='cs-guideline-sections' %}
+{% include codesystem-reference.md id='cs-medical-subject-categories' %}
+{% include codesystem-reference.md id='cs-pico' %}
+{% include codesystem-reference.md id='cs-related-artifact-types' %}
+{% include codesystem-reference.md id='cs-remark-type' %}
+{% include codesystem-reference.md id='cs-target-patient-group' %}
+</tbody>
+</table>
 
 ### Code Systems related to Recommendations
 
-{% include codesystem-reference.md name='CS:Intended Audience Code System' %}
-{% include codesystem-reference.md name='CS:Recommendation Version Status Code System' %}
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include codesystem-reference.md id='cs-intended-audience' %}
+{% include codesystem-reference.md id='cs-level-of-consensus' %}
+{% include codesystem-reference.md id='cs-recommendation-direction' %}
+{% include codesystem-reference.md id='cs-recommendation-review-status' %}
+{% include codesystem-reference.md id='cs-recommendation-synthesis-type' %}
+{% include codesystem-reference.md id='cs-recommendation-tags' %}
+</tbody>
+</table>
+
+### Code Systems related to Ratings
+
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include codesystem-reference.md id='cs-agree-ii-domains' %}
+{% include codesystem-reference.md id='cs-amstar2-confidence-ratings' %}
+{% include codesystem-reference.md id='cs-ocebm-2009-levels-of-evidence' %}
+{% include codesystem-reference.md id='cs-ocebm-2011-levels-of-evidence' %}
+{% include codesystem-reference.md id='cs-recommendation-strength-awmf' %}
+{% include codesystem-reference.md id='cs-rob-2-overall-judgment' %}
+{% include codesystem-reference.md id='cs-robis-judgment-of-risk-of-bias' %}
+{% include codesystem-reference.md id='cs-robis-risk-of-bias-domains' %}
+{% include codesystem-reference.md id='cs-sign-grade-of-recommendation' %}
+{% include codesystem-reference.md id='cs-sign-level-of-evidence' %}
+</tbody>
+</table>
+
+#### Code Systems related to GRADE
+
+<table class="grid">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+{% include codesystem-reference.md id='cs-evidence-to-decision-certainty-rating' %}
+{% include codesystem-reference.md id='cs-evidence-to-decision-certainty-type' %}
+</tbody>
+</table>
