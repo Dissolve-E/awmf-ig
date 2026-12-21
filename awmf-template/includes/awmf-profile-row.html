@@ -29,7 +29,27 @@
 {%- assign apv_definition_href = apv_definition_href | append: apv_encoded_id -%}
 {%- comment -%}Elements only in the differential have no entry on the definitions page either.{%- endcomment -%}
 {%- if apv_row[4] == 'true' or apv_missing -%}{%- assign apv_definition_href = '' -%}{%- endif -%}
-<tr data-element-id="{{ apv_element.id | escape }}" data-parent-id="{{ apv_parent | escape }}" data-depth="{{ apv_depth }}" data-changed="{{ apv_changed }}" data-changed-below="{{ apv_changed_below }}" data-common="{{ apv_common }}" data-excluded="{{ apv_excluded }}" data-missing="{{ apv_missing }}" data-has-children="{{ apv_children }}" class="{% if apv_hidden %}apv-initial-hidden {% endif %}{% if apv_excluded == 'true' %}apv-excluded {% endif %}{% if apv_missing %}apv-missing{% endif %}">
+{%- comment -%}
+  contentReferenceProfile: the element follows an element of another profile, and so does
+  what is nested in it. A content reference below such an element names the base
+  definition, which is not what applies there, so the row shows the profile instead.
+{%- endcomment -%}
+{%- assign apv_recursive_inherited = false -%}
+{%- assign apv_recursive_from = apv_row[5] | default: '' -%}
+{%- assign apv_recursive_extension = apv_element.extension | where: 'url', 'http://hl7.org/fhir/StructureDefinition/contentReferenceProfile' | first -%}
+{%- assign apv_recursive_value = apv_recursive_extension.valueUri -%}
+{%- assign apv_recursive_diff = apv_diff.extension | where: 'url', 'http://hl7.org/fhir/StructureDefinition/contentReferenceProfile' | first -%}
+{%- unless apv_recursive_value -%}
+  {%- if apv_element.contentReference and apv_recursive_from != '' -%}
+    {%- assign apv_recursive_marker = '|' | append: apv_recursive_from | append: '|' -%}
+    {%- assign apv_recursive_index = apv_element_index | split: apv_recursive_marker | last | split: ';' | first | plus: 0 -%}
+    {%- assign apv_recursive_source = apv_elements[apv_recursive_index] -%}
+    {%- assign apv_recursive_extension = apv_recursive_source.extension | where: 'url', 'http://hl7.org/fhir/StructureDefinition/contentReferenceProfile' | first -%}
+    {%- assign apv_recursive_value = apv_recursive_extension.valueUri -%}
+    {%- assign apv_recursive_inherited = true -%}
+  {%- endif -%}
+{%- endunless -%}
+<tr id="{{ apv_element.id | escape }}" data-element-id="{{ apv_element.id | escape }}" data-parent-id="{{ apv_parent | escape }}" data-depth="{{ apv_depth }}" data-changed="{{ apv_changed }}" data-changed-below="{{ apv_changed_below }}" data-common="{{ apv_common }}" data-excluded="{{ apv_excluded }}" data-missing="{{ apv_missing }}" data-has-children="{{ apv_children }}" class="{% if apv_hidden %}apv-initial-hidden {% endif %}{% if apv_excluded == 'true' %}apv-excluded {% endif %}{% if apv_missing %}apv-missing{% endif %}">
   <td class="apv-name"><span class="apv-tree-lines" aria-hidden="true">{%- if apv_depth > 0 -%}<span class="apv-tree-stem" style="inset-inline-start: {{ apv_depth | times: 18 | minus: 11 }}px"></span><span class="apv-tree-branch{% unless apv_children %} apv-tree-leaf{% endunless %}" style="inset-inline-start: {{ apv_depth | times: 18 | minus: 11 }}px"></span>{%- endif -%}</span><div class="apv-name-inner" style="padding-inline-start: {{ apv_depth | times: 18 }}px">
     {%- if apv_children -%}<button class="apv-toggle apv-js-only" type="button" aria-label="{% if apv_parent == '' %}Collapse{% else %}Expand{% endif %} {{ apv_element.id | escape }}" aria-expanded="{% if apv_parent == '' %}true{% else %}false{% endif %}">{% if apv_parent == '' %}▾{% else %}▸{% endif %}</button>{%- else -%}<span class="apv-toggle" aria-hidden="true"></span>{%- endif -%}
     {%- include awmf-profile-icon.html -%}
@@ -42,7 +62,7 @@
     {%- if apv_element.constraint.size > 0 -%}<span class="{% if apv_diff_keys contains '|constraint|' %}apv-specified{% else %}apv-field-inherited{% endif %}" title="Constraints; see element details">C</span>{%- endif -%}
   </td>
   <td class="apv-card {% if apv_diff_keys contains '|min|' or apv_diff_keys contains '|max|' %}apv-specified{% else %}apv-field-inherited{% endif %}" title="Effective cardinality from the snapshot">{{ apv_element.min | default: '–' }}..{{ apv_element.max | default: '–' | escape }}</td>
-  <td class="apv-types {% if apv_diff_keys contains '|type|' or apv_diff_keys contains '|contentReference|' %}apv-specified{% else %}apv-field-inherited{% endif %}">
+  <td class="apv-types {% if apv_diff_keys contains '|type|' or apv_diff_keys contains '|contentReference|' or apv_recursive_diff %}apv-specified{% else %}apv-field-inherited{% endif %}">
     {%- for apv_type in apv_element.type -%}
       {%- assign apv_native_type = apv_type.extension | where: 'url', 'http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type' | first -%}
       <div><span>{{ apv_native_type.valueUrl | default: apv_type.code | escape }}</span>
@@ -53,7 +73,8 @@
         {%- if apv_profiles.size > 0 -%}({%- for apv_canonical in apv_profiles -%}{% unless forloop.first %} | {% endunless %}{%- include awmf-profile-canonical.html canonical=apv_canonical -%}{%- endfor -%}){%- endif -%}
       </div>
     {%- endfor -%}
-    {%- if apv_element.contentReference -%}{%- include awmf-profile-content-reference.html -%}{%- endif -%}
+    {%- if apv_element.contentReference -%}{%- unless apv_recursive_inherited -%}{%- include awmf-profile-content-reference.html -%}{%- endunless -%}{%- endif -%}
+    {%- if apv_recursive_value -%}<div class="apv-recursive"><span class="apv-recursive-mark" aria-hidden="true">↻</span> {% if apv_recursive_inherited %}as in {% endif %}{%- include awmf-profile-recursive.html -%}</div>{%- endif -%}
   </td>
   <td class="apv-details"><button class="apv-detail-trigger" type="button" aria-label="Details for {{ apv_element.id | escape }}" aria-controls="awmf-element-details" aria-haspopup="dialog" aria-expanded="false"><span class="{% if apv_diff_keys contains '|short|' %}apv-specified{% else %}apv-field-inherited{% endif %}">{%- include awmf-profile-text.html text=apv_element.short primitive=apv_element._short -%}</span></button><template class="apv-detail-content">{%- include awmf-profile-details.html -%}</template></td>
 </tr>

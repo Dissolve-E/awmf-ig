@@ -32,6 +32,7 @@
 {%- assign apv_implied_ids = '|' -%}
 {%- assign apv_common_ids = '|' -%}
 {%- assign apv_parent_ids = '|' -%}
+{%- assign apv_recursive_ids = '|' -%}
 {%- for apv_diff in apv_differential -%}
   {%- assign apv_meaningful = false -%}
   {%- for apv_property in apv_diff -%}
@@ -61,6 +62,10 @@
   {%- if apv_implied.valueBoolean -%}
     {%- assign apv_implied_ids = apv_implied_ids | append: apv_element.id | append: '|' -%}
   {%- endif -%}
+  {%- assign apv_recursive_extension = apv_element.extension | where: 'url', 'http://hl7.org/fhir/StructureDefinition/contentReferenceProfile' | first -%}
+  {%- if apv_recursive_extension.valueUri -%}
+    {%- assign apv_recursive_ids = apv_recursive_ids | append: apv_element.id | append: '|' -%}
+  {%- endif -%}
   {%- assign apv_marker = '|' | append: apv_element.id | append: '|' -%}
   {%- unless apv_changed_below_ids contains apv_marker or apv_element.sliceName -%}
     {%- assign apv_base_root = apv_element.base.path | split: '.' | first -%}
@@ -78,6 +83,8 @@
   Store each row's nearest existing parent, depth and ancestor flags. The
   Publisher's definitions page has no entry below a prohibited element or for an
   implied type slice and its children, so those rows are not linked to it.
+  The last field is the nearest ancestor with a contentReferenceProfile extension:
+  what is nested in such an element follows the profile element the extension names.
 {%- endcomment -%}
 {%- capture apv_structure -%}
   {%- for apv_element in apv_elements -%}
@@ -86,6 +93,7 @@
     {%- assign apv_excluded = false -%}
     {%- assign apv_common_hidden = false -%}
     {%- assign apv_undefined = false -%}
+    {%- assign apv_recursive_from = '' -%}
     {%- assign apv_ancestor = apv_element.id -%}
     {%- assign apv_segments = apv_ancestor | replace: ':', '.' | replace: '/', '.' | split: '.' -%}
     {%- for apv_segment in apv_segments -%}
@@ -95,6 +103,7 @@
       {%- if apv_implied_ids contains apv_marker -%}{%- assign apv_undefined = true -%}{%- endif -%}
       {%- unless forloop.first -%}
         {%- if apv_excluded_ids contains apv_marker -%}{%- assign apv_undefined = true -%}{%- endif -%}
+        {%- if apv_recursive_from == '' and apv_recursive_ids contains apv_marker -%}{%- assign apv_recursive_from = apv_ancestor -%}{%- endif -%}
         {%- if apv_ids contains apv_ancestor -%}
           {%- if apv_parent == '' -%}{%- assign apv_parent = apv_ancestor -%}{%- endif -%}
           {%- assign apv_depth = apv_depth | plus: 1 -%}
@@ -106,7 +115,7 @@
       {%- assign apv_ancestor = apv_ancestor | slice: 0, apv_length -%}
     {%- endfor -%}
     {%- assign apv_parent_ids = apv_parent_ids | append: apv_parent | append: '|' -%}
-    {{- apv_parent -}}|{{- apv_depth -}}|{{- apv_excluded -}}|{{- apv_common_hidden -}}|{{- apv_undefined -}};
+    {{- apv_parent -}}|{{- apv_depth -}}|{{- apv_excluded -}}|{{- apv_common_hidden -}}|{{- apv_undefined -}}|{{- apv_recursive_from -}};
   {%- endfor -%}
 {%- endcapture -%}
 {%- assign apv_structure_rows = apv_structure | split: ';' -%}

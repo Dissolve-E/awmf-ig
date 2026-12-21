@@ -181,7 +181,25 @@
       state.mode = mode;
       update();
     }
+    // A link to a row (#element id) shows the row even when it is collapsed or filtered out.
+    function reveal(node) {
+      const path = [];
+      for (let step = node; step; step = step.parent) path.push(step);
+      for (const step of path) {
+        if (step !== node) state.collapsed.delete(step.id);
+        if (!step.parent) continue;
+        if (state.mode === "diff" && !step.changedBelow) state.mode = "hybrid";
+        if (step.common) state.showCommon = common.checked = true;
+      }
+      if (state.mode === "snapshot" && path.some(step => step.excluded)) state.mode = "hybrid";
+      state.query = search.value = "";
+      update();
+      node.row.scrollIntoView({ block: "center" });
+    }
     function followHash() {
+      let target;
+      try { target = byId.get(decodeURIComponent(location.hash.slice(1))); } catch (error) { /* not an element id */ }
+      if (target) { reveal(target); return; }
       const mode = /^#awmf-structure-(diff|snapshot|hybrid)$/.exec(location.hash)?.[1] || {
         "#tabs-diff": "diff", "#tabs-snap": "snapshot", "#tabs-key": "hybrid"
       }[location.hash];

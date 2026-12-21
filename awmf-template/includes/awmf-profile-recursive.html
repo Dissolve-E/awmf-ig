@@ -1,0 +1,31 @@
+{%- comment -%}
+  Link to the profile named by a contentReferenceProfile value (canonical#element id) in
+  apv_recursive_value. Sets apv_recursive_element to the element id for the caller.
+  A profile of this guide is linked to its row in the structure table of its page.
+{%- endcomment -%}
+{%- assign apv_recursive_parts = apv_recursive_value | split: '#' -%}
+{%- assign apv_recursive_url = apv_recursive_parts | first | split: '|' | first -%}
+{%- assign apv_recursive_element = '' -%}
+{%- if apv_recursive_parts.size > 1 -%}{%- assign apv_recursive_element = apv_recursive_parts | last -%}{%- endif -%}
+{%- assign apv_recursive_label = apv_recursive_url | split: '/' | last -%}
+{%- assign apv_recursive_href = apv_recursive_url -%}
+{%- assign apv_recursive_url_marker = '|' | append: apv_recursive_url | append: '|' -%}
+{%- if apv_canonical_paths contains apv_recursive_url_marker -%}
+  {%- assign apv_recursive_href = apv_canonical_paths | split: apv_recursive_url_marker | last | split: ';' | first -%}
+  {%- unless apv_recursive_href contains ':' -%}
+    {%- assign apv_recursive_key = apv_recursive_href | remove: '.html' -%}
+    {%- assign apv_recursive_target = site.data[apv_recursive_key] -%}
+    {%- if apv_recursive_target.title -%}{%- assign apv_recursive_label = apv_recursive_target.title -%}{%- endif -%}
+    {%- assign apv_recursive_target_ids = apv_recursive_target.snapshot.element | map: 'id' -%}
+    {%- if apv_recursive_target_ids contains apv_recursive_element -%}
+      {%- assign apv_recursive_fragment = apv_recursive_element | uri_escape -%}
+      {%- assign apv_recursive_href = apv_recursive_href | append: '#' | append: apv_recursive_fragment -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
+{%- assign apv_recursive_https = apv_recursive_href | slice: 0, 8 -%}
+{%- assign apv_recursive_http = apv_recursive_href | slice: 0, 7 -%}
+{%- assign apv_recursive_linked = false -%}
+{%- unless apv_recursive_href contains ':' -%}{%- assign apv_recursive_linked = true -%}{%- endunless -%}
+{%- if apv_recursive_https == 'https://' or apv_recursive_http == 'http://' -%}{%- assign apv_recursive_linked = true -%}{%- endif -%}
+{%- if apv_recursive_linked -%}<a href="{{ apv_recursive_href | escape }}" data-canonical="{{ apv_recursive_value | escape }}">{{ apv_recursive_label | escape }}</a>{%- else -%}<span data-canonical="{{ apv_recursive_value | escape }}">{{ apv_recursive_label | escape }}</span>{%- endif -%}

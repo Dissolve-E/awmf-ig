@@ -73,6 +73,8 @@
 .apv-types { width: 18%; overflow-wrap: anywhere; }
 .apv .apv-types a[href], .apv .apv-details a[href], .apv-popover a[href] { color: var(--apv-link-color, LinkText); text-decoration: none; }
 .apv .apv-types a[href]:hover, .apv-popover a[href]:hover { text-decoration: underline; }
+.apv-recursive-mark { font-weight: bold; }
+.apv .apv-table tr:target td { background: var(--apv-soft); }
 .apv-details { max-width: 550px; overflow-wrap: anywhere; }
 .apv .apv-detail-trigger { display: block; width: 100%; min-height: 1.4em; border: 0; background: transparent; color: inherit; padding: 0; margin: 0; text-align: start; cursor: help; }
 .apv[data-mode="hybrid"] .apv-field-inherited { color: var(--apv-muted); }
