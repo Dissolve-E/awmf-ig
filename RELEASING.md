@@ -37,11 +37,41 @@ Add or update `publication-request.json` in the repository root:
   release of each version carries the EBM packages it was built with.
 - `first` is `true` only for the first publication on a website.
 
-The QA report of the CI build (`qa.html`, section *Publication Request*) checks
-the request against the published versions. `publish-version.sh` checks it again
-before it builds.
+The QA report of the pull request's CI build (artifact `ig-qa-reports`, `qa.html`,
+section *Publication Request*) checks the request against the published versions.
+`publish-version.sh` checks it again before it builds.
 
-## 2. Tag the merge commit
+The pull request can stay open until the version is released: the dry run does
+not need it merged. Update it with `main` before the last dry run, so that the dry
+run builds what will be tagged.
+
+## 2. Dry run
+
+Run *Publish IG Version* with `release_ref` set to the branch of the pull request
+and `publish` unchecked. A dry run takes any branch, tag or commit that has a
+`publication-request.json`. The run downloads the website from the server, builds
+the IG and runs `-go-publish` on the copy. That means two builds for a working
+release and three for a milestone. Nothing is uploaded.
+
+The workflow runs only when it is started by hand. Its file comes from the branch
+chosen under *Use workflow from* (`main` by default); choose the pull request's
+branch there too if the pull request changes the workflow.
+
+The run uses the latest release of the IG Publisher, as the CI build does;
+`qa.html` names the version. If a new Publisher release appears before the
+publication, run the dry run again.
+
+Review:
+
+- the job summary, which lists the files that would be uploaded per folder;
+- the artifact `publication-review-<ref>` (a slash in the ref becomes `-`):
+  `qa.html`, the `-go-publish` log and announcement, the new `package-list.json`
+  and `upload-changes.txt` (every file that would be uploaded).
+
+## 3. Merge and tag
+
+When the version is to be released, merge the pull request and tag the merge
+commit:
 
 ```sh
 git fetch origin
@@ -51,28 +81,11 @@ git push origin v0.3.0
 
 The tag must be `v` followed by the version, and it must be on `main`.
 
-## 3. Dry run
-
-Run *Publish IG Version* with `release_ref` set to the tag and `publish` unchecked.
-The run downloads the website from the server, builds the IG and runs
-`-go-publish` on the copy. That means two builds for a working release and three
-for a milestone. Nothing is uploaded.
-
-The run uses the latest release of the IG Publisher, as the CI build does;
-`qa.html` names the version. If a new Publisher release appears before the
-publication, run the dry run again.
-
-Review:
-
-- the job summary, which lists the files that would be uploaded per folder;
-- the artifact `publication-review-<tag>`: `qa.html`, the `-go-publish` log and
-  announcement, the new `package-list.json` and `upload-changes.txt` (every file
-  that would be uploaded).
-
 ## 4. Publish
 
-Run the workflow again with `publish` checked. The run waits for approval in the
-`publication` environment and repeats the dry run. Then it:
+Run the workflow with `release_ref` set to the tag and `publish` checked. A
+publication takes only the tag. The run waits for approval in the `publication`
+environment and repeats the dry run on the tag. Then it:
 
 - stops if `package-list.json` on the server changed during the build;
 - uploads the staged website, sending `package-list.json`, the history page and
