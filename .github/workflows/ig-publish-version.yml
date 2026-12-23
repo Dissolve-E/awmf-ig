@@ -28,7 +28,9 @@ concurrency:
 env:
   SSH_HOST: register.awmf.org
   SSH_TARGET: awmf_ig_publisher@register.awmf.org
-  WEB_PATH: ./awmf.ig
+  # The web folder of the canonical https://fhir.awmf.org/ig. The versions up to 0.2.0 are
+  # at http://fhir.awmf.org/awmf.ig, in ./awmf.ig, which no workflow reads or writes.
+  WEB_PATH: ./ig
 
 jobs:
   # Approval of the `publication` environment (Settings > Environments) gates every
@@ -117,14 +119,29 @@ jobs:
           printf 'Host %s\n  Port 221\n  IdentityFile ~/.ssh/awmf_ig_publisher\n' "$SSH_HOST" >> ~/.ssh/config
 
       # -go-publish needs the complete website: it updates the history, the feeds and the
-      # publish boxes of earlier versions. ci-build/ belongs to ig-publish.yml.
+      # publish boxes of earlier versions. ci-build/ belongs to ig-publish.yml. Before the
+      # first publication the server has no web folder, and the website starts empty.
       - name: Download the published website
         id: website
         run: |
           mkdir -p site
-          rsync -a --delete --exclude '/ci-build/' "$SSH_TARGET:$WEB_PATH/" site/
+          # The server runs an SSH command as its words, without a shell: one plain command
+          # per call. ssh returns 255 when it cannot connect.
+          status=0
+          ssh "$SSH_TARGET" test -d "$WEB_PATH" || status=$?
+          if [[ "$status" == 255 ]]; then
+            echo "::error::no SSH connection to $SSH_HOST"
+            exit 1
+          fi
+          if [[ "$status" == 0 ]]; then
+            rsync -a --delete --exclude '/ci-build/' "$SSH_TARGET:$WEB_PATH/" site/
+          else
+            echo "$WEB_PATH does not exist on the server"
+          fi
           if [[ -f site/package-list.json ]]; then
             echo "package_list_sha256=$(sha256sum site/package-list.json | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+          else
+            echo "No package-list.json in $WEB_PATH: this is the first publication there" >> "$GITHUB_STEP_SUMMARY"
           fi
           du -sh site
 

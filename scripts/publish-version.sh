@@ -4,9 +4,10 @@
 #
 # Usage: ./scripts/publish-version.sh --web <dir> --work <dir>
 #
-#   --web   the complete website at the canonical, http://fhir.awmf.org/awmf.ig without
-#           ci-build/. -go-publish adds the new version and updates package-list.json,
-#           the history page, the feeds and the publish boxes of earlier versions.
+#   --web   the complete website at the canonical, https://fhir.awmf.org/ig without
+#           ci-build/; an empty folder for the first publication there. -go-publish adds
+#           the new version and updates package-list.json, the history page, the feeds
+#           and the publish boxes of earlier versions.
 #   --work  a folder for the history template, the publication builds and their logs
 #           (the logs end up in <work>/zips).
 #
@@ -82,6 +83,13 @@ ruby -ryaml -rjson -e '
     errors << "version #{version} is already published" if list["list"].any? { |entry| entry["version"] == version }
   elsif request["first"] != true
     errors << "first must be true, the website has no package-list.json"
+  end
+  if request["first"] == true
+    # -go-publish creates package-list.json and the registry entry from these.
+    %w[title category introduction registry-description registry-country registry-authority].each do |key|
+      errors << "#{key} is missing, a first publication needs it" if request[key].to_s.empty?
+    end
+    errors << "ci-build must be #{canonical}/ci-build" unless request["ci-build"] == "#{canonical}/ci-build"
   end
   abort errors.map { |error| "publication-request.json: #{error}" }.join("\n") unless errors.empty?
 ' "$web"
