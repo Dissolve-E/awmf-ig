@@ -6,7 +6,7 @@ InstanceOf: NamingSystem
 Usage: #definition
 Title: "AWMF Register Number"
 Description: "Identifier namespace for the register number the AWMF assigns to a guideline, e.g. 020-013."
-* url = "http://fhir.awmf.org/awmf.ig/NamingSystem/awmf-register-number"
+* url = "https://fhir.awmf.org/ig/NamingSystem/awmf-register-number"
 * name = "AWMFRegisterNumber"
 * status = #active
 * kind = #identifier
@@ -24,7 +24,7 @@ InstanceOf: NamingSystem
 Usage: #definition
 Title: "AWMF Association Number"
 Description: "Identifier namespace for the number the AWMF assigns to its member societies and associated organizations."
-* url = "http://fhir.awmf.org/awmf.ig/NamingSystem/awmf-association-number"
+* url = "https://fhir.awmf.org/ig/NamingSystem/awmf-association-number"
 * name = "AWMFAssociationNumber"
 * status = #active
 * kind = #identifier

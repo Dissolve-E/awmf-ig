@@ -1,0 +1,11 @@
+{
+  "package-id": "awmf.ig",
+  "version": "0.3.0",
+  "path": "https://fhir.awmf.org/ig/0.3.0",
+  "mode": "milestone",
+  "status": "draft",
+  "sequence": "STU1",
+  "desc": "Updated draft on FHIR 6.0.0-snapshot1 with revised profiles, terminology and examples",
+  "first": false,
+  "allow-current-dependencies": true
+}

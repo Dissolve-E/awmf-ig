@@ -4,9 +4,10 @@
 #
 # Usage: ./scripts/publish-version.sh --web <dir> --work <dir>
 #
-#   --web   the complete website at the canonical, http://fhir.awmf.org/awmf.ig without
+#   --web   the complete website at the canonical, https://fhir.awmf.org/ig without
 #           ci-build/. -go-publish adds the new version and updates package-list.json,
-#           the history page, the feeds and the publish boxes of earlier versions.
+#           the history page, the feeds and the publish boxes of earlier versions. A
+#           website that still has the previous canonical is moved to the new one.
 #   --work  a folder for the history template, the publication builds and their logs
 #           (the logs end up in <work>/zips).
 #
@@ -17,6 +18,9 @@ set -euo pipefail
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # HL7/fhir-ig-history-template, master on 2026-11-04.
 history_template_commit="8a90b35a2d839cc463eaf3d1c04a02ea60abb998"
+# The canonical up to 0.2.0. A website that was published with it moves to the canonical
+# of sushi-config.yaml with all its versions, see RELEASING.md.
+previous_canonical="http://fhir.awmf.org/awmf.ig"
 
 usage() {
   echo "Usage: $0 --web <dir> --work <dir>" >&2
@@ -52,7 +56,7 @@ fi
 # Check the request against sushi-config.yaml and the website before the long builds;
 # -go-publish checks most of this only after its first build.
 ruby -ryaml -rjson -e '
-  web = ARGV[0]
+  web, previous_canonical = ARGV
   config = YAML.load_file("sushi-config.yaml")
   request = JSON.parse(File.read("publication-request.json"))
   version = config.fetch("version").to_s
@@ -78,13 +82,21 @@ ruby -ryaml -rjson -e '
   if File.exist?(package_list)
     list = JSON.parse(File.read(package_list))
     errors << "first must be false, the website already has a package-list.json" if request["first"] == true
-    errors << "the website has the canonical #{list["canonical"]}, not #{canonical}" unless list["canonical"] == canonical
+    errors << "the website has the canonical #{list["canonical"]}, not #{canonical}" unless
+      [canonical, previous_canonical].include?(list["canonical"])
     errors << "version #{version} is already published" if list["list"].any? { |entry| entry["version"] == version }
   elsif request["first"] != true
     errors << "first must be true, the website has no package-list.json"
   end
+  if request["first"] == true
+    # -go-publish creates package-list.json and the registry entry from these.
+    %w[title category introduction registry-description registry-country registry-authority].each do |key|
+      errors << "#{key} is missing, a first publication needs it" if request[key].to_s.empty?
+    end
+    errors << "ci-build must be #{canonical}/ci-build" unless request["ci-build"] == "#{canonical}/ci-build"
+  end
   abort errors.map { |error| "publication-request.json: #{error}" }.join("\n") unless errors.empty?
-' "$web"
+' "$web" "$previous_canonical"
 
 ./scripts/download-publisher.sh
 publisher="$repo_dir/input-cache/publisher.jar"
@@ -92,7 +104,7 @@ publisher="$repo_dir/input-cache/publisher.jar"
 # Website configuration that -go-publish reads from the web folder. It is created only
 # where it is missing and then lives on the server with the publications.
 ruby -ryaml -rjson -rtime -e '
-  web = ARGV[0]
+  web, previous_canonical = ARGV
   config = YAML.load_file("sushi-config.yaml")
   canonical = config.fetch("canonical")
   setup_file = File.join(web, "publish-setup.json")
@@ -134,18 +146,33 @@ ruby -ryaml -rjson -rtime -e '
     RSS
     puts "Created #{path}"
   end
-  # The CI build is published at ci-build/ (ig-publish.yml), not at the canonical.
   package_list = File.join(web, "package-list.json")
   if File.exist?(package_list)
     list = JSON.parse(File.read(package_list))
+    changed = false
+    # A website that was published with the previous canonical moves to the new one:
+    # the list gets the new canonical and the new paths of its versions. The content of
+    # those versions keeps the canonical it was published with.
+    if list["canonical"] == previous_canonical && canonical != previous_canonical
+      list["canonical"] = canonical
+      list.fetch("list").each do |entry|
+        path = entry["path"].to_s
+        next unless path == previous_canonical || path.start_with?("#{previous_canonical}/")
+        entry["path"] = canonical + path.delete_prefix(previous_canonical)
+      end
+      changed = true
+      puts "Moved #{package_list} from #{previous_canonical} to #{canonical}"
+    end
+    # The CI build is published at ci-build/ (ig-publish.yml), not at the canonical.
     ci_build = list.fetch("list").find { |entry| entry["version"] == "current" }
     if ci_build && ci_build["path"] != "#{canonical}/ci-build"
       ci_build["path"] = "#{canonical}/ci-build"
-      File.write(package_list, JSON.pretty_generate(list) + "\n")
+      changed = true
       puts "Pointed the ci-build entry of #{package_list} to #{canonical}/ci-build"
     end
+    File.write(package_list, JSON.pretty_generate(list) + "\n") if changed
   end
-' "$web"
+' "$web" "$previous_canonical"
 if [[ ! -f "$web/package-registry.json" ]]; then
   java -jar "$publisher" -generate-package-registry "$web"
 fi
