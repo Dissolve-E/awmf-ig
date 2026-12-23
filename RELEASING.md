@@ -6,8 +6,9 @@ Versions are published to <https://fhir.awmf.org/ig> with the IG Publisher's
 [publish-version.sh](scripts/publish-version.sh). The CI build of `main` is published
 separately at `ci-build/` by [ig-publish.yml](.github/workflows/ig-publish.yml).
 
-The versions up to 0.2.0 have the canonical `http://fhir.awmf.org/awmf.ig` and stay
-at that address. See [The website](#the-website).
+0.2.0 was published with the canonical `http://fhir.awmf.org/awmf.ig`. The website
+moves to the new canonical with the publication of 0.3.0. See
+[The move to the new canonical](#the-move-to-the-new-canonical).
 
 ## 1. Prepare the release in a pull request
 
@@ -38,12 +39,11 @@ Add or update `publication-request.json` in the repository root:
 - `allow-current-dependencies`: needed as long as the IG depends on the EBM
   packages as `current`, because no R6 version of them is published. The GitHub
   release of each version carries the EBM packages it was built with.
-- `first` is `true` only for the first publication at a canonical, when the website
-  has no `package-list.json`. `-go-publish` then creates the file and needs more
-  fields: `title`, `category` and `introduction` for the version history,
+- `first` is `true` only when no version of the IG was published before and the
+  website has no `package-list.json`. `-go-publish` then creates the file and needs
+  more fields: `title`, `category` and `introduction` for the version history,
   `ci-build` (the canonical followed by `/ci-build`), and `registry-description`,
-  `registry-country` and `registry-authority`. Set `first` back to `false` for the
-  next version; the other fields can stay.
+  `registry-country` and `registry-authority`.
 
 The QA report of the pull request's CI build (artifact `ig-qa-reports`, `qa.html`,
 section *Publication Request*) checks the request against the published versions.
@@ -59,8 +59,7 @@ Run *Publish IG Version* with `release_ref` set to the branch of the pull reques
 and `publish` unchecked. A dry run takes any branch, tag or commit that has a
 `publication-request.json`. The run downloads the website from the server, builds
 the IG and runs `-go-publish` on the copy. That means two builds for a working
-release and three for a milestone. Nothing is uploaded. Before the first
-publication the server has no website, and the run starts with an empty one.
+release and three for a milestone. Nothing is uploaded.
 
 The workflow runs only when it is started by hand. Its file comes from the branch
 chosen under *Use workflow from* (`main` by default); choose the pull request's
@@ -120,12 +119,28 @@ Canonical URLs such as
 `https://fhir.awmf.org/ig/StructureDefinition/awmf-guideline` redirect with
 static HTML pages (`"server": "cloud"` in `publish-setup.json`).
 
-The versions up to 0.2.0 were published with the canonical
-`http://fhir.awmf.org/awmf.ig`, in the folder `./awmf.ig`. They stay there with
-their own `package-list.json` and history. No workflow reads or writes that
-folder, and the history at the new canonical starts with 0.3.0. The canonical
-URLs of 0.2.0 do not resolve: it was published with PHP redirects, which the
-server does not execute.
+## The move to the new canonical
+
+0.2.0 was published with the canonical `http://fhir.awmf.org/awmf.ig`, in the
+folder `./awmf.ig`. With the first publication at the new canonical the website
+moves to `./ig`, as a copy:
+
+- While `./ig` has no `package-list.json`, the release workflow downloads the
+  website from `./awmf.ig`. No workflow writes to that folder.
+- `publish-version.sh` moves `package-list.json` in the downloaded copy to the
+  new canonical: `canonical` becomes `https://fhir.awmf.org/ig`, and the paths
+  become `https://fhir.awmf.org/ig/0.2.0` and `https://fhir.awmf.org/ig/ci-build`.
+- `-go-publish` adds the new version to the copy and updates the history and the
+  publish boxes of 0.2.0. The publication uploads the complete website to `./ig`.
+
+0.2.0 keeps the canonical it was published with in its package and resources;
+only its address changes. It was published with PHP redirects, which the server
+does not execute, so its canonical URLs did not resolve at the old address.
+
+After the first publication to `./ig`, the web server should redirect
+`http://fhir.awmf.org/awmf.ig/…` to `https://fhir.awmf.org/ig/…`. `./awmf.ig` can
+then be removed, and so can `previous_canonical` in `publish-version.sh` and
+`OLD_WEB_PATH` in the workflow.
 
 ## Running it locally
 
@@ -139,8 +154,8 @@ rsync -a -e 'ssh -p 221' --exclude /ci-build/ \
 ./scripts/publish-version.sh --web ../site --work ../work
 ```
 
-The script changes only `../site` and `../work`. For the first publication there
-is nothing to download: start with an empty `../site`.
+The script changes only `../site` and `../work`. Until the website has moved,
+download it from `./awmf.ig/` instead of `./ig/`.
 
 ## One-time setup
 
@@ -148,6 +163,7 @@ is nothing to download: start with an empty `../site`.
   Otherwise GitHub creates the environment on the first run without protection.
 - The secret `AWMF_IG_SSH_KEY`, which the CI workflow also uses.
 - The web server must serve the folder `./ig` of the deploy account at
-  <https://fhir.awmf.org/ig>. The server's administrator sets this up. The deploy
-  account runs an SSH command as its words, without a shell, so the workflows send
-  one plain command per call.
+  <https://fhir.awmf.org/ig> and redirect the old address to it (see
+  [The move to the new canonical](#the-move-to-the-new-canonical)). The server's
+  administrator sets this up. The deploy account runs an SSH command as its
+  words, without a shell, so the workflows send one plain command per call.
