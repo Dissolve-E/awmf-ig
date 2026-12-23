@@ -1,11 +1,18 @@
 {
   "package-id": "awmf.ig",
   "version": "0.3.0",
-  "path": "http://fhir.awmf.org/awmf.ig/0.3.0",
+  "path": "https://fhir.awmf.org/ig/0.3.0",
   "mode": "milestone",
   "status": "draft",
   "sequence": "STU1",
   "desc": "Updated draft on FHIR 6.0.0-snapshot1 with revised profiles, terminology and examples",
-  "first": false,
+  "first": true,
+  "title": "Dissolve-E: AWMF Guideline Registry",
+  "category": "Clinical Practice Guidelines",
+  "introduction": "This implementation guide defines FHIR profiles for German clinical practice guidelines, enabling structured, FAIR, and interoperable representation.",
+  "ci-build": "https://fhir.awmf.org/ig/ci-build",
+  "registry-description": "FHIR profiles for German clinical practice guidelines in the AWMF guideline registry",
+  "registry-country": "de",
+  "registry-authority": "AWMF",
   "allow-current-dependencies": true
 }

@@ -1,7 +1,7 @@
 {
   "profiles": [
     {
-      "url": "http://fhir.awmf.org/awmf.ig/StructureDefinition/awmf-guideline",
+      "url": "https://fhir.awmf.org/ig/StructureDefinition/awmf-guideline",
       "tests": [
         {
           "source": "/fsh-generated/resources/Composition-G-TestTestInvRequireOfficialIdentifier-NoOfficialId-SHOULD-FAIL.json",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "url": "http://fhir.awmf.org/awmf.ig/StructureDefinition/guideline-registry-record",
+      "url": "https://fhir.awmf.org/ig/StructureDefinition/guideline-registry-record",
       "tests": [
         {
           "source": "/fsh-generated/resources/Composition-RR-TestTestInvRequireOfficialId-NoOfficialId-SHOULD-FAIL.json",

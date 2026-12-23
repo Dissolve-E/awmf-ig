@@ -20,7 +20,7 @@ RuleSet: rs-language-section-nested
 * insert rs-language-section
 // The text sub-sections follow the same rules at every depth (R6 recursive elements).
 * section[text] ^short = "Text sub-section; text sections nested in it follow the same rules at any depth"
-* section[text] ^extension[http://hl7.org/fhir/StructureDefinition/contentReferenceProfile].valueUri = "http://fhir.awmf.org/awmf.ig/StructureDefinition/awmf-text-section#Composition.section"
+* section[text] ^extension[http://hl7.org/fhir/StructureDefinition/contentReferenceProfile].valueUri = "https://fhir.awmf.org/ig/StructureDefinition/awmf-text-section#Composition.section"
 
 
 // TODO: make invariant that checks that all leaves are language and that all non-leaves do not contain text [@gregor, after workshop]

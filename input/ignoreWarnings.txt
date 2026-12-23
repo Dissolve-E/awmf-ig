@@ -28,7 +28,7 @@ No definition could be found for URL value 'https://doi.org%
 A definition for CodeSystem 'https://www.nlm.nih.gov/mesh' could not be found%
 
 # Sections are deliberately sliced open; entries that match no named slice are expected.
-This element does not match any known slice defined in the profile http://fhir.awmf.org/awmf.ig/%
+This element does not match any known slice defined in the profile https://fhir.awmf.org/ig/%
 
 # Referenced by the core FHIRPath type definitions, not by this IG.
 Reference to experimental CodeSystem http://hl7.org/fhir/CodeSystem/fhirpath-types%

@@ -7,7 +7,7 @@ Description: "Wie wird eine HAP klinisch diagnostiziert und welche Differenziald
 * insert narrative([[HAP Diagnose]])
 
 * version = "3.0"
-* url = "http://fhir.awmf.org/awmf.ig/Composition/RecommendationHAPDiagnosis"
+* url = "https://fhir.awmf.org/ig/Composition/RecommendationHAPDiagnosis"
 * status = #final
 * author[+] = Reference(JessicaRademacherDGPFor020-013)
 * date = "2024-12-05"
